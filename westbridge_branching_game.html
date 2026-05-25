@@ -1,0 +1,3923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The School That Never Failed</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: rgba(17, 24, 39, 0.9);
+      --panel-2: rgba(30, 41, 59, 0.82);
+      --line: rgba(148, 163, 184, 0.22);
+      --text: #eef2ff;
+      --muted: #cbd5e1;
+      --soft: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #fb7185;
+      --success: #34d399;
+      --danger: #f87171;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      --radius: 28px;
+      --scene-image: linear-gradient(135deg, #111827, #020617);
+      --scene-position: center;
+      --scene-glow-one: rgba(245, 158, 11, 0.26);
+      --scene-glow-two: rgba(251, 113, 133, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: #060913;
+      color: var(--text);
+      font-family: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 28px;
+      position: relative;
+      overflow-x: hidden;
+      background:
+        linear-gradient(90deg, rgba(6, 9, 19, 0.92), rgba(6, 9, 19, 0.66) 48%, rgba(6, 9, 19, 0.9)),
+        radial-gradient(circle at top left, var(--scene-glow-one), transparent 30%),
+        radial-gradient(circle at top right, var(--scene-glow-two), transparent 26%),
+        var(--scene-image),
+        linear-gradient(135deg, #060913 0%, #0b1020 42%, #111827 100%);
+      background-attachment: fixed;
+      background-position: center, top left, top right, var(--scene-position), center;
+      background-repeat: no-repeat;
+      background-size: cover, auto, auto, cover, cover;
+      transition: background-position 260ms ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(2, 6, 23, 0.2), rgba(2, 6, 23, 0.88)),
+        repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 28px);
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: min(1320px, 100%);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 350px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .hero,
+    .story-card,
+    .sidebar-card,
+    .modal {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero,
+    .story-card {
+      background:
+        linear-gradient(135deg, rgba(17, 24, 39, 0.88), rgba(15, 23, 42, 0.94)),
+        var(--scene-image);
+      background-position: center, var(--scene-position);
+      background-size: cover, cover;
+    }
+
+    .main-column {
+      display: grid;
+      gap: 24px;
+    }
+
+    .hero {
+      padding: 30px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -100px -150px auto;
+      width: 340px;
+      height: 340px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.18), transparent 68%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(2.5rem, 6vw, 5.3rem);
+      line-height: 0.94;
+      letter-spacing: -0.055em;
+    }
+
+    html[lang="zh-Hans"] h1,
+    html[lang="zh-Hans"] h2 {
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .hero-actions,
+    .toolbar,
+    .choice-list,
+    .ending-actions,
+    .language-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-actions {
+      margin-top: 24px;
+    }
+
+    .language-shell {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+      max-width: 360px;
+    }
+
+    .language-label {
+      margin: 0;
+      color: var(--soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .language-switch {
+      padding: 6px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.72);
+      width: fit-content;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      color: var(--text);
+      background: transparent;
+      font: inherit;
+    }
+
+    .button,
+    .choice-button,
+    .language-button {
+      border-radius: 18px;
+      transition:
+        transform 160ms ease,
+        border-color 160ms ease,
+        background 160ms ease,
+        opacity 160ms ease;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+      background: rgba(30, 41, 59, 0.82);
+      font-weight: 700;
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: rgba(251, 191, 36, 0.35);
+      color: #1f1300;
+    }
+
+    #soundButton[aria-pressed="true"] {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: rgba(52, 211, 153, 0.42);
+      color: #bbf7d0;
+    }
+
+    .background-audio {
+      width: min(360px, 100%);
+      height: 42px;
+      margin-top: 14px;
+      display: block;
+      accent-color: var(--accent);
+      opacity: 0.9;
+    }
+
+    .audio-caption {
+      margin: 8px 0 0;
+      color: var(--soft);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .language-button {
+      min-height: 42px;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-weight: 800;
+      background: transparent;
+    }
+
+    .language-button.active {
+      color: #1f1300;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .button:hover,
+    .choice-button:hover,
+    .language-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+      transform: none;
+    }
+
+    .story-card {
+      padding: 26px;
+      border-radius: var(--radius);
+      min-height: 520px;
+      display: grid;
+      gap: 24px;
+      animation: fadeIn 240ms ease;
+    }
+
+    .story-card.scene-shift {
+      animation: sceneShift 360ms ease;
+    }
+
+    .story-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: #fcd34d;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 3rem);
+      letter-spacing: -0.035em;
+    }
+
+    .route-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, 0.74);
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .route-pill strong {
+      color: var(--text);
+    }
+
+    .story-body {
+      display: grid;
+      gap: 16px;
+    }
+
+    .story-body p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.82;
+      font-size: 1.06rem;
+    }
+
+    html[lang="zh-Hans"] .story-body p {
+      line-height: 2;
+    }
+
+    .story-body blockquote {
+      margin: 0;
+      padding: 18px;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 18px 18px 0;
+      background: rgba(245, 158, 11, 0.08);
+      color: #fde68a;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .choice-zone {
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 14px;
+    }
+
+    .choice-label {
+      margin: 0;
+      color: var(--soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .choice-list {
+      flex-direction: column;
+    }
+
+    .choice-button {
+      width: 100%;
+      text-align: left;
+      padding: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.78);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .choice-text {
+      display: grid;
+      gap: 8px;
+    }
+
+    .choice-meta {
+      display: inline-flex;
+      width: fit-content;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.08);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .choice-button span:last-child {
+      color: #fde68a;
+      font-size: 1.3rem;
+      flex: 0 0 auto;
+    }
+
+    .choice-button:hover {
+      background: rgba(51, 65, 85, 0.92);
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .sidebar-card {
+      padding: 20px;
+      border-radius: 24px;
+    }
+
+    .sidebar-card h3 {
+      margin: 0 0 14px;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--line);
+    }
+
+    .stat span {
+      display: block;
+      color: var(--soft);
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+    }
+
+    .stat strong {
+      font-size: 1.45rem;
+    }
+
+    .status-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .meter-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .meter-label strong {
+      color: var(--text);
+    }
+
+    .meter-track {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .meter-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      transition: width 360ms ease;
+    }
+
+    .meter-fill.composure {
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+    }
+
+    .meter-fill.evidence {
+      background: linear-gradient(90deg, #f59e0b, #fde68a);
+    }
+
+    .meter-fill.risk {
+      background: linear-gradient(90deg, #fb7185, #ef4444);
+    }
+
+    .route-list,
+    .ending-grid,
+    .journal-list,
+    .leaderboard-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .route-item,
+    .journal-item,
+    .ending-chip,
+    .leaderboard-item {
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, 0.66);
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 0.94rem;
+    }
+
+    .leaderboard-item {
+      display: grid;
+      gap: 6px;
+    }
+
+    .leaderboard-item strong {
+      color: var(--text);
+    }
+
+    .leaderboard-item span {
+      color: var(--soft);
+      font-size: 0.82rem;
+    }
+
+    .leaderboard-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .leaderboard-actions .button {
+      min-height: 40px;
+      padding: 9px 10px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    .route-item.active {
+      border-color: rgba(251, 191, 36, 0.48);
+      background: rgba(245, 158, 11, 0.1);
+      color: #fde68a;
+    }
+
+    .ending-chip.unlocked {
+      border-color: rgba(52, 211, 153, 0.48);
+      background: rgba(52, 211, 153, 0.12);
+      color: #bbf7d0;
+    }
+
+    .journal-empty {
+      color: var(--soft);
+      font-style: italic;
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .ending-banner {
+      padding: 18px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(251, 113, 133, 0.14));
+      border: 1px solid rgba(251, 191, 36, 0.26);
+      display: grid;
+      gap: 10px;
+      animation: endingReveal 520ms ease;
+    }
+
+    .ending-banner strong {
+      color: #fde68a;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .ending-banner p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .toolbar {
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toolbar-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background: rgba(2, 6, 23, 0.76);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      width: min(720px, 100%);
+      border-radius: 28px;
+      padding: 26px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .modal h3 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .modal p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .kbd {
+      display: inline-flex;
+      padding: 3px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, 0.8);
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes sceneShift {
+      from {
+        opacity: 0.72;
+        transform: translateY(12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes endingReveal {
+      0% {
+        border-color: rgba(251, 191, 36, 0.18);
+        box-shadow: 0 0 0 rgba(245, 158, 11, 0);
+        transform: scale(0.98);
+      }
+      60% {
+        border-color: rgba(251, 191, 36, 0.58);
+        box-shadow: 0 0 42px rgba(245, 158, 11, 0.18);
+      }
+      100% {
+        border-color: rgba(251, 191, 36, 0.26);
+        box-shadow: 0 0 0 rgba(245, 158, 11, 0);
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 1040px) {
+      body {
+        padding: 18px;
+      }
+
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero,
+      .story-card,
+      .sidebar-card,
+      .modal {
+        padding: 20px;
+      }
+
+      .story-header,
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <main class="main-column">
+      <section class="hero">
+        <span class="eyebrow" id="heroEyebrow">Interactive Branching Story</span>
+        <h1 id="heroTitle">The School That Never Failed</h1>
+        <p id="heroDescription">
+          Enter Westbridge Academy, a school that appears flawless from the outside and brutal beneath the surface.
+          Your choices steer Maya through three central strategies: survive, investigate, or resist. Discover ten possible endings.
+        </p>
+        <div class="language-shell">
+          <p class="language-label" id="languageLabel">Language Mode</p>
+          <div class="language-switch" role="group" aria-label="Language selector">
+            <button class="language-button active" data-lang="en" id="englishButton">English</button>
+            <button class="language-button" data-lang="zh" id="chineseButton">中文</button>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button class="button primary" id="startButton">Start Story</button>
+          <button class="button" id="continueButton">Continue Saved Run</button>
+          <button class="button" id="soundButton" aria-pressed="false">Sound Off</button>
+          <button class="button" id="helpButton">How to Play</button>
+        </div>
+        <audio class="background-audio" id="backgroundAudio" src="westbridge_sound_gate.wav" preload="auto" loop controls></audio>
+        <p class="audio-caption" id="audioCaption">Soundtrack: Campus Gate</p>
+      </section>
+
+      <section class="story-card" aria-live="polite">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button class="button" id="backButton">← Back</button>
+            <button class="button" id="restartButton">Restart Run</button>
+          </div>
+          <div class="toolbar-group">
+            <button class="button" id="wipeButton">Clear Save</button>
+          </div>
+        </div>
+
+        <header class="story-header">
+          <div>
+            <p class="section-kicker" id="sectionKicker">Awaiting Start</p>
+            <h2 id="sectionTitle">Choose when to begin</h2>
+          </div>
+          <div class="route-pill"><span id="currentRouteLabel">Current route:</span> <strong id="routeName">Unchosen</strong></div>
+        </header>
+
+        <div class="story-body" id="storyBody">
+          <p>
+            Westbridge is waiting. Press <strong>Start Story</strong> to begin at the academy gates.
+          </p>
+        </div>
+
+        <div class="choice-zone">
+          <p class="choice-label" id="choiceLabel">Your choices</p>
+          <div class="choice-list" id="choiceList"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="sidebar">
+      <section class="sidebar-card">
+        <h3 id="runStatusTitle">Run Status</h3>
+        <div class="stat-grid">
+          <div class="stat">
+            <span id="sectionsSeenLabel">Sections Seen</span>
+            <strong id="visitedCount">0</strong>
+          </div>
+          <div class="stat">
+            <span id="endingsFoundLabel">Endings Found</span>
+            <strong id="endingCount">0 / 10</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="sidebar-card">
+        <h3 id="statusTitle">Maya's Status</h3>
+        <div class="status-list">
+          <div class="meter-row">
+            <div class="meter-label"><span id="composureLabel">Composure</span><strong id="composureValue">100%</strong></div>
+            <div class="meter-track"><div class="meter-fill composure" id="composureFill"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-label"><span id="evidenceLabel">Evidence</span><strong id="evidenceValue">0%</strong></div>
+            <div class="meter-track"><div class="meter-fill evidence" id="evidenceFill"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-label"><span id="riskLabel">Risk</span><strong id="riskValue">0%</strong></div>
+            <div class="meter-track"><div class="meter-fill risk" id="riskFill"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sidebar-card">
+        <h3 id="middlePathsTitle">Three Middle Paths</h3>
+        <div class="route-list">
+          <div class="route-item" data-route-card="SURVIVE">Survive the System</div>
+          <div class="route-item" data-route-card="INVESTIGATE">Investigate in Secret</div>
+          <div class="route-item" data-route-card="RESIST">Resist Openly</div>
+        </div>
+      </section>
+
+      <section class="sidebar-card">
+        <h3 id="notebookTitle">Notebook</h3>
+        <div class="journal-list" id="journalList">
+          <p class="journal-empty">Important discoveries appear here as Maya learns more about Westbridge.</p>
+        </div>
+      </section>
+
+      <section class="sidebar-card">
+        <h3 id="endingGalleryTitle">Ending Gallery</h3>
+        <div class="ending-grid" id="endingGrid"></div>
+      </section>
+
+      <section class="sidebar-card">
+        <h3 id="leaderboardTitle">All Endings Ranking</h3>
+        <div class="leaderboard-list" id="leaderboardList"></div>
+        <div class="leaderboard-actions" aria-label="Leaderboard file actions">
+          <button class="button" id="exportLeaderboardButton" type="button">Export JSON</button>
+          <button class="button" id="importLeaderboardButton" type="button">Import JSON</button>
+          <input class="file-input" id="importLeaderboardInput" type="file" accept="application/json,.json">
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal">
+      <h3 id="helpTitle">How to Play</h3>
+      <p id="helpParagraphOne">
+        Read each section and choose one option. Some choices steer the story into one of three major middle branches:
+        <strong>Survive</strong>, <strong>Investigate</strong>, or <strong>Resist</strong>.
+      </p>
+      <p id="helpParagraphTwo">
+        The game tracks discovered endings, visited sections, and certain notebook revelations. Progress saves in your browser automatically.
+      </p>
+      <p id="helpParagraphThree">
+        Keyboard tip: after choosing a route, use <span class="kbd">Tab</span> to move through choices and <span class="kbd">Enter</span> to select.
+      </p>
+      <div class="ending-actions">
+        <button class="button primary" id="closeHelpButton">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ROUTES = {
+      NONE: "NONE",
+      SURVIVE: "SURVIVE",
+      INVESTIGATE: "INVESTIGATE",
+      RESIST: "RESIST"
+    };
+
+    const UI = {
+      en: {
+        pageTitle: "The School That Never Failed",
+        heroEyebrow: "Interactive Branching Story",
+        heroTitle: "The School That Never Failed",
+        heroDescription: "Enter Westbridge Academy, a school that appears flawless from the outside and brutal beneath the surface. Your choices steer Maya through three central strategies: survive, investigate, or resist. Discover ten possible endings.",
+        languageLabel: "Language Mode",
+        start: "Start Story",
+        continue: "Continue Saved Run",
+        soundOn: "Sound On",
+        soundOff: "Sound Off",
+        soundUnavailable: "Sound Unavailable",
+        soundtrack: "Soundtrack",
+        statusTitle: "Maya's Status",
+        composure: "Composure",
+        evidence: "Evidence",
+        risk: "Risk",
+        sceneCue: "Scene",
+        routeCue: "Route opens",
+        leaderboardTitle: "All Endings Ranking",
+        leaderboardEmpty: "Unlock all 10 endings to claim a spot.",
+        leaderboardPrompt: "You found all 10 endings! Enter your name for the ranking:",
+        leaderboardAnonymous: "Anonymous",
+        leaderboardCompleted: "Completed",
+        leaderboardSections: "sections seen",
+        exportLeaderboard: "Export JSON",
+        importLeaderboard: "Import JSON",
+        leaderboardImported: "Ranking imported.",
+        leaderboardImportFailed: "That JSON file could not be imported.",
+        help: "How to Play",
+        back: "← Back",
+        restart: "Restart Run",
+        clear: "Clear Save",
+        awaitingStart: "Awaiting Start",
+        chooseToBegin: "Choose when to begin",
+        idleMessage: "Westbridge is waiting. Press Start Story to begin at the academy gates.",
+        currentRoute: "Current route:",
+        yourChoices: "Your choices",
+        runStatus: "Run Status",
+        sectionsSeen: "Sections Seen",
+        endingsFound: "Endings Found",
+        middlePaths: "Three Middle Paths",
+        notebook: "Notebook",
+        journalEmpty: "Important discoveries appear here as Maya learns more about Westbridge.",
+        endingGallery: "Ending Gallery",
+        helpTitle: "How to Play",
+        helpOne: "Read each section and choose one option. Some choices steer the story into one of three major middle branches: Survive, Investigate, or Resist.",
+        helpTwo: "The game tracks discovered endings, visited sections, and certain notebook revelations. Progress saves in your browser automatically.",
+        helpThreePrefix: "Keyboard tip: after choosing a route, use",
+        helpThreeMiddle: "to move through choices and",
+        helpThreeSuffix: "to select.",
+        close: "Close",
+        endingDiscovered: "Ending Discovered",
+        restartChoice: "Restart from the gate and seek another ending.",
+        backChoice: "Return to the previous choice.",
+        locked: "Locked",
+        routes: {
+          NONE: "Unchosen",
+          SURVIVE: "Survive",
+          INVESTIGATE: "Investigate",
+          RESIST: "Resist"
+        },
+        routeCards: {
+          SURVIVE: "Survive the System",
+          INVESTIGATE: "Investigate in Secret",
+          RESIST: "Resist Openly"
+        }
+      },
+      zh: {
+        pageTitle: "从不失败的学校",
+        heroEyebrow: "互动式分支故事",
+        heroTitle: "从不失败的学校",
+        heroDescription: "进入西桥学院：一所外表完美、内里残酷的学校。你的选择将引导玛雅走向三种核心策略：求生、调查或公开反抗，并解锁十种不同结局。",
+        languageLabel: "语言模式",
+        start: "开始故事",
+        continue: "继续存档",
+        soundOn: "声音开启",
+        soundOff: "声音关闭",
+        soundUnavailable: "声音不可用",
+        soundtrack: "配乐",
+        statusTitle: "玛雅状态",
+        composure: "镇定",
+        evidence: "证据",
+        risk: "风险",
+        sceneCue: "场景",
+        routeCue: "路线开启",
+        leaderboardTitle: "全结局排行",
+        leaderboardEmpty: "解锁全部 10 个结局后即可上榜。",
+        leaderboardPrompt: "你找到了全部 10 个结局！请输入排行榜名称：",
+        leaderboardAnonymous: "匿名玩家",
+        leaderboardCompleted: "完成时间",
+        leaderboardSections: "已读章节",
+        exportLeaderboard: "导出 JSON",
+        importLeaderboard: "导入 JSON",
+        leaderboardImported: "排行榜已导入。",
+        leaderboardImportFailed: "无法导入这个 JSON 文件。",
+        help: "玩法说明",
+        back: "← 返回",
+        restart: "重新开始",
+        clear: "清除存档",
+        awaitingStart: "等待开始",
+        chooseToBegin: "选择何时踏入校门",
+        idleMessage: "西桥学院正在等待。点击“开始故事”，从学院大门进入。",
+        currentRoute: "当前路线：",
+        yourChoices: "你的选择",
+        runStatus: "本局状态",
+        sectionsSeen: "已阅读章节",
+        endingsFound: "已发现结局",
+        middlePaths: "三条中段路线",
+        notebook: "调查笔记",
+        journalEmpty: "随着玛雅更深入了解西桥学院，关键线索会出现在这里。",
+        endingGallery: "结局图鉴",
+        helpTitle: "玩法说明",
+        helpOne: "阅读每个章节并做出选择。部分选择会把故事带入三条主要中段路线：求生、调查或反抗。",
+        helpTwo: "游戏会记录已发现的结局、已阅读的章节以及重要线索，并自动保存在浏览器中。",
+        helpThreePrefix: "键盘提示：选择路线后，可使用",
+        helpThreeMiddle: "切换选项，再按",
+        helpThreeSuffix: "确认。",
+        close: "关闭",
+        endingDiscovered: "已发现结局",
+        restartChoice: "从校门重新开始，寻找另一个结局。",
+        backChoice: "返回上一个选择。",
+        locked: "未解锁",
+        routes: {
+          NONE: "尚未选择",
+          SURVIVE: "求生",
+          INVESTIGATE: "调查",
+          RESIST: "反抗"
+        },
+        routeCards: {
+          SURVIVE: "在制度中求生",
+          INVESTIGATE: "秘密调查真相",
+          RESIST: "公开反抗学校"
+        }
+      }
+    };
+
+    const endingMeta = {
+      E1: { en: "Ending 1 — The Silent Survivors", zh: "结局 1 — 沉默的幸存者" },
+      E2: { en: "Ending 2 — The Expelled Truth-Teller", zh: "结局 2 — 被开除的真相揭露者" },
+      E3: { en: "Ending 3 — The Gala Scandal", zh: "结局 3 — 晚会丑闻" },
+      E4: { en: "Ending 4 — Betrayal and Promotion", zh: "结局 4 — 背叛与晋升" },
+      E5: { en: "Ending 5 — The Underground Network", zh: "结局 5 — 地下网络" },
+      E6: { en: "Ending 6 — Leaving Before They Rewrite Him", zh: "结局 6 — 在他们改写他之前离开" },
+      E7: { en: "Ending 7 — The False Victory", zh: "结局 7 — 虚假的胜利" },
+      E8: { en: "Ending 8 — The System Architect", zh: "结局 8 — 体制设计者" },
+      E9: { en: "Ending 9 — Collapse from Within", zh: "结局 9 — 从内部崩塌" },
+      E10: { en: "Ending 10 — The Unwritten Student", zh: "结局 10 — 被抹去的学生" }
+    };
+
+    const nodes = {
+      1: {
+        kicker: { en: "Section 1", zh: "第 1 节" },
+        title: { en: "The Gate", zh: "校门" },
+        text: {
+          en: [
+            "The first thing Maya notices about Westbridge Academy is how clean it looks. Not merely tidy—rehearsed. The stone steps have no chips. The windows reflect the morning sky without a streak. Even the trees seem planted at mathematically correct distances from one another.",
+            "Above the gate, carved into pale marble, are the words: Excellence Is Mercy.",
+            "Maya's mother squeezes her shoulder. 'This is a rare opportunity.' Maya nods, though the motto seems to imply a second sentence no one has written."
+          ],
+          zh: [
+            "玛雅第一眼注意到的，是西桥学院过分干净。那不是普通的整洁，而像是精心排练过的完美。石阶没有缺角，窗户映着晨空却看不见一丝水痕，连路旁树木都像按数学公式栽下。",
+            "大门上方的浅色大理石刻着一句话：卓越即成功。",
+            "母亲轻轻按住她的肩膀。‘这是非常难得的机会。’玛雅点头，可那句校训仿佛还藏着没有写出来的下半句。"
+          ]
+        },
+        quote: { en: "EXCELLENCE IS MERCY.", zh: "卓越即成功。" },
+        choices: [
+          { label: { en: "Admire the school and embrace the opportunity.", zh: "欣赏这所学校，拥抱这次机会。" }, next: 2 },
+          { label: { en: "Notice the cameras tucked beneath the marble arch.", zh: "注意到藏在大理石门拱下的摄像头。" }, next: 3 },
+          { label: { en: "Focus on the motto and wonder what it really means.", zh: "盯着校训，思考它真正意味着什么。" }, next: 4 }
+        ]
+      },
+      2: {
+        kicker: { en: "Section 2", zh: "第 2 节" },
+        title: { en: "The Beautiful Promise", zh: "美丽的承诺" },
+        text: {
+          en: [
+            "Inside the atrium, student ambassadors greet families with polished smiles. Displays show alumni at elite universities, students holding debate trophies, musicians under stage lights, researchers in lab coats.",
+            "Maya wants to belong here. She imagines herself among them, sharper and more extraordinary than before.",
+            "Then a boy beside the science display whispers, 'They cleaned that microscope before taking the photo. No one actually smiles like that in a lab.'"
+          ],
+          zh: [
+            "进入大厅后，学生接待员用训练有素的笑容迎接每个家庭。展示墙上有进入名校的毕业生、捧着辩论奖杯的学生、舞台灯光下的乐手，以及穿着实验服的研究者。",
+            "玛雅想成为这里的一员。她想象自己也站在那些照片中，比过去更锋利、更优秀、更不可替代。",
+            "这时，科学展台旁的一个男生低声说：‘拍照前他们肯定把那台显微镜认真擦了一遍。实验室里很安静。’"
+          ]
+        },
+        choices: [
+          { label: { en: "Introduce yourself to the boy.", zh: "向那个男生介绍自己。" }, next: 5 },
+          { label: { en: "Pretend not to hear and keep following the tour.", zh: "继续跟着参观队伍。" }, next: 8 }
+        ]
+      },
+      3: {
+        kicker: { en: "Section 3", zh: "第 3 节" },
+        title: { en: "The Watching Walls", zh: "会注视人的墙" },
+        text: {
+          en: [
+            "The cameras are subtle, painted the same ivory color as the stonework. Maya counts three before entering the lobby.",
+            "'Security,' her mother says when Maya points them out.",
+            "Near a display case, a girl with dark braided hair notices Maya studying the camera placement. 'You missed the one above the trophy case,' she says."
+          ],
+          zh: [
+            "摄像头做得很隐蔽，涂成与墙面同样的象牙色。玛雅在进入大厅前就数到了三个。",
+            "她指给母亲看。母亲说：‘安保措施而已。’",
+            "奖杯柜附近，一个扎着深色辫子的女生注意到玛雅在观察摄像头的位置。她说：‘你漏掉了奖杯柜上面那个。’"
+          ]
+        },
+        note: { en: "Westbridge watches before it welcomes.", zh: "西桥学院在欢迎你之前，先观察你。" },
+        choices: [
+          { label: { en: "Ask the girl why she counts cameras.", zh: "问她为什么也会数摄像头。" }, next: 6 },
+          { label: { en: "Laugh awkwardly and walk away.", zh: "尴尬地笑笑，然后走开。" }, next: 8 }
+        ]
+      },
+      4: {
+        kicker: { en: "Section 4", zh: "第 4 节" },
+        title: { en: "Excellence Is Mercy", zh: "卓越即成功" },
+        text: {
+          en: [
+            "Maya studies the motto while families stream past. Mercy toward whom? The ambitious? The school? The image of perfection itself?",
+            "A soft voice behind her says, 'It sounds noble until someone decides you are the opposite of excellent.'",
+            "The boy introduces himself as Tomas. He smiles carefully, as if he already knows caution has value here."
+          ],
+          zh: [
+            "人群不断从身边经过，玛雅却仍盯着那句校训。成功的是谁？卓越者？学校？还是“完美形象”本身？",
+            "身后传来一个压低的声音：‘听起来很高尚，直到有人决定你正好是“不卓越”的那种人。’",
+            "男生自我介绍叫托马斯。他笑得很谨慎，仿佛已经知道在这里，谨慎本身就是一种价值。"
+          ]
+        },
+        choices: [
+          { label: { en: "Continue the conversation with Tomas.", zh: "继续和托马斯交谈。" }, next: 7 },
+          { label: { en: "Let the comment pass and head inside.", zh: "不接这个话题，继续往里走。" }, next: 8 }
+        ]
+      },
+      5: {
+        kicker: { en: "Section 5", zh: "第 5 节" },
+        title: { en: "Leo Hart", zh: "利奥·哈特" },
+        text: {
+          en: [
+            "'My name's Leo,' the boy says. 'I specialize in noticing when schools pose for their own brochures.'",
+            "He is not merely mocking Westbridge. He admires the robotics display with real interest. That makes his criticism seem more reliable, not less.",
+            "A staff member calls families toward the auditorium, and Leo falls into step beside Maya."
+          ],
+          zh: [
+            "‘我叫利奥。’男生说，‘我的专长是知道一所学校什么时候在给自己的宣传册摆拍。’",
+            "他并不只是讽刺西桥学院。面对机器人展示时，他眼里有真实的兴趣。正因为如此，他的批评显得更可信。",
+            "工作人员招呼家长前往礼堂，利奥顺势走在玛雅身旁。"
+          ]
+        },
+        choices: [
+          { label: { en: "Sit with Leo during orientation.", zh: "在开学说明会上坐到利奥旁边。" }, next: 8 },
+          { label: { en: "Tell him you will see him later.", zh: "告诉他稍后再见。" }, next: 8 }
+        ]
+      },
+      6: {
+        kicker: { en: "Section 6", zh: "第 6 节" },
+        title: { en: "Nina Patel", zh: "妮娜·帕特尔" },
+        text: {
+          en: [
+            "'My brother went here,' the girl says. 'He used to count them. I picked up the habit.'",
+            "When Maya asks whether he graduated, Nina pauses. 'No.'",
+            "A teacher approaches with a bright smile. 'Nina, helping our new students feel welcome?' Nina nods flawlessly. When the teacher leaves, she says, 'Westbridge likes every question answered at the correct time.'"
+          ],
+          zh: [
+            "‘我哥哥以前在这里读书。’女生说，‘他总会数这些摄像头。我后来也养成了这个习惯。’",
+            "玛雅问他是否顺利毕业，妮娜停顿了一下。‘没有。’",
+            "一位老师带着灿烂的笑容走来。‘妮娜，在帮助新同学感受宾至如归吗？’妮娜频频点头。等老师离开后，她说：‘西桥学院喜欢所有问题都在“正确的时间”被回答。’"
+          ]
+        },
+        choices: [
+          { label: { en: "Ask what happened to her brother.", zh: "问她哥哥后来发生了什么。" }, next: 13 },
+          { label: { en: "Decide not to press.", zh: "决定不再追问。" }, next: 8 }
+        ]
+      },
+      7: {
+        kicker: { en: "Section 7", zh: "第 7 节" },
+        title: { en: "Tomas Reed", zh: "托马斯·里德" },
+        text: {
+          en: [
+            "Tomas earned one of Westbridge's scholarship placements. He says it only after Maya asks, and even then he speaks as though he is describing borrowed property.",
+            "'My parents say this place can change everything,' he tells her. 'So I need to make sure I deserve it.'",
+            "Maya says he already got in. Tomas replies, 'That is not the same as keeping it.'"
+          ],
+          zh: [
+            "托马斯拿到了西桥学院的奖学金名额。只有玛雅问起时，他才提到这件事，而且语气像是在描述一件暂时借来的东西。",
+            "他对玛雅说：‘我父母说，这里能改变一切。所以我必须证明自己配得上。’",
+            "玛雅说他已经被录取了。托马斯回答：‘被录取，和保住这个位置，不是一回事。’"
+          ]
+        },
+        choices: [
+          { label: { en: "Ask why he is worried about staying.", zh: "问他为什么担心留不下来。" }, next: 14 },
+          { label: { en: "Tell him he will probably do great.", zh: "告诉他，他一定会表现得很好。" }, next: 8 }
+        ]
+      },
+      8: {
+        kicker: { en: "Section 8", zh: "第 8 节" },
+        title: { en: "Orientation", zh: "开学说明会" },
+        text: {
+          en: [
+            "Headmaster Elias Vey steps onto the auditorium stage in a navy suit. He speaks about ambition, discipline, and the moral duty of schools to demand greatness rather than comfort students into mediocrity.",
+            "'Every pattern is observed. Every weakness is addressed. Every student is given the chance to rise,' he says. Parents applaud.",
+            "Then he adds, 'When a student proves unwilling or unable to grow within our culture, we help them transition toward a more appropriate environment.'"
+          ],
+          zh: [
+            "维伊校长穿着深蓝色西装走上礼堂舞台。他谈论野心、纪律，以及学校要求学生追求卓越、而不是用安慰把他们养成平庸者。",
+            "他说：‘每一种迹象都会被观察，每一个弱点都会被处理，每一名学生都会得到向上攀升的机会。’家长们鼓掌。",
+            "接着他补充：‘当一名学生证明自己不愿意，或无法在我们的文化中成长时，我们会帮助他们转向更合适的环境。’"
+          ]
+        },
+        quote: {
+          en: "When a student proves unwilling or unable to grow within our culture, we help them transition.",
+          zh: "当一名学生证明自己不愿意，或无法在我们的文化中成长时，我们会帮助他们转向别处。"
+        },
+        choices: [
+          { label: { en: "Find the wording reasonable.", zh: "觉得这套说法听起来合理。" }, next: 15 },
+          { label: { en: "Feel uneasy about the phrase 'transition.'", zh: "对“转向别处”这句话感到不安。" }, next: 15 },
+          { label: { en: "Notice that almost no one reacts to it.", zh: "注意到几乎没人对这句话产生反应。" }, next: 15 }
+        ]
+      },
+      9: {
+        kicker: { en: "Section 9", zh: "第 9 节" },
+        title: { en: "Lunchtime Humor", zh: "午餐时的玩笑" },
+        text: {
+          en: [
+            "During the first week, Maya often sits with Leo near the eastern cafeteria windows. Outside, a bronze statue of the school founder holds a book and a laurel branch.",
+            "Leo points at it with his fork. 'I give it three months before someone notices the statue looks disappointed in us.'",
+            "Maya laughs. A teacher on cafeteria duty glances over. Leo lowers his voice. 'Observe: joy must be kept at approved volume.'"
+          ],
+          zh: [
+            "开学第一周，玛雅常和利奥坐在食堂东侧窗边。窗外，学校创始人的青铜像一手拿书，一手拿着月桂枝。",
+            "利奥用叉子指向雕像。‘我打赌三个月内就会有人发现，这尊雕像看我们的眼神很失望。’",
+            "玛雅笑了。值班老师朝这边看了一眼。利奥压低声音：‘观察结果：快乐必须保持在学校批准的音量以内。’"
+          ]
+        },
+        choices: [
+          { label: { en: "Laugh again and join his commentary.", zh: "继续笑，并加入他的吐槽。" }, next: 12 },
+          { label: { en: "Tell him he might want to be careful.", zh: "提醒他最好小心一点。" }, next: 12 }
+        ]
+      },
+      10: {
+        kicker: { en: "Section 10", zh: "第 10 节" },
+        title: { en: "Nina's Hint", zh: "妮娜的暗示" },
+        text: {
+          en: [
+            "At lunch, Nina asks whether Maya has received the student handbook. She advises her to read the disciplinary appendix before the school summarizes it for them.",
+            "'That sounds ominous,' Maya says.",
+            "'It is precise,' Nina replies. 'Sometimes precision is worse.'"
+          ],
+          zh: [
+            "午餐时，妮娜问玛雅是否已经拿到学生手册。她建议玛雅先读纪律附录，再听学校替他们“总结重点”。",
+            "玛雅说：‘听起来不太吉利。’",
+            "妮娜回答：‘它很精确。有时候，精确比含糊更糟。’"
+          ]
+        },
+        choices: [
+          { label: { en: "Make a note to ask about continuation standards later.", zh: "记下“续读标准”这件事，之后再问。" }, next: 15 },
+          { label: { en: "Assume it is ordinary private-school language.", zh: "认为这只是普通私校的官样文字。" }, next: 15 }
+        ]
+      },
+      11: {
+        kicker: { en: "Section 11", zh: "第 11 节" },
+        title: { en: "Tomas's Pressure", zh: "托马斯的压力" },
+        text: {
+          en: [
+            "Tomas spends lunch reviewing his schedule and club commitments. Maya asks whether he planned his whole month.",
+            "'My family rearranged everything so I could attend Westbridge,' he says. 'I cannot waste that.'",
+            "He calls the pressure motivating. He says it too quickly."
+          ],
+          zh: [
+            "托马斯整个午餐时间都在核对自己的课程表和社团安排。玛雅问他是不是把整个月都排好了。",
+            "他说：‘为了让我来西桥学院，我家里几乎重新安排了一切。我不能浪费。’",
+            "他说这种压力很能激励人。可他说得太早了。"
+          ]
+        },
+        choices: [
+          { label: { en: "Respect his discipline and say nothing.", zh: "尊重他的自律，不再多说。" }, next: 15 },
+          { label: { en: "Wonder whether Westbridge inspires ambition or fear.", zh: "思考西桥学院激发的究竟是野心，还是恐惧。" }, next: 15 }
+        ]
+      },
+      12: {
+        kicker: { en: "Section 12", zh: "第 12 节" },
+        title: { en: "The First Note", zh: "第一条记录" },
+        text: {
+          en: [
+            "The next afternoon, Maya receives a quiet notification on her tablet: Conduct Observation — Informal peer engagement during structured lunch supervision. No action required.",
+            "It is not a punishment. Barely even criticism. Yet lunch had not felt structured. It had felt like lunch.",
+            "Leo receives the same note and grins. 'Historic achievement. We were socially alive in public.'"
+          ],
+          zh: [
+            "第二天下午，玛雅的平板安静地弹出一条提示：行为观察——在结构化午餐监管期间存在非正式同伴互动。无需处理。",
+            "这并不算处罚，甚至很难算批评。可午餐原本不像“结构化监管”，它本来只是午餐。",
+            "利奥也收到了同样的提示，咧嘴一笑。‘历史性突破。我们在公共场合表现出了社交迹象。’"
+          ]
+        },
+        note: { en: "Even harmless moments become recordable at Westbridge.", zh: "在西桥学院，连无害的小瞬间也会被记录。" },
+        choices: [
+          { label: { en: "Treat it as meaningless bureaucracy.", zh: "把它当成没有意义的官僚流程。" }, next: 15 },
+          { label: { en: "Begin wondering how much the school records.", zh: "开始怀疑学校究竟记录了多少东西。" }, next: 15 }
+        ]
+      },
+      13: {
+        kicker: { en: "Section 13", zh: "第 13 节" },
+        title: { en: "Nina's Brother", zh: "妮娜的哥哥" },
+        text: {
+          en: [
+            "Nina's brother left Westbridge midway through his second year. That is what her parents say. Left.",
+            "'He stopped playing piano,' Nina says. 'He stopped talking about university. He refused to drive past this street for months. Does that sound like a choice?'",
+            "Maya has no answer. Nina tells her to listen closely to what Westbridge never says."
+          ],
+          zh: [
+            "妮娜的哥哥在第二学年中途离开了西桥学院。至少她父母是这么说的：离开。",
+            "妮娜说：‘他后来不再弹钢琴，不再谈大学，甚至几个月都拒绝坐车经过这条街。你觉得那像是“自愿选择”吗？’",
+            "玛雅无话可说。妮娜只告诉她，要认真听西桥学院从不明说的部分。"
+          ]
+        },
+        note: { en: "Nina's brother may have been pushed out rather than transferred freely.", zh: "妮娜的哥哥可能并非自由转学，而是被逼着离开。" },
+        choices: [
+          { label: { en: "Take Nina's warning seriously.", zh: "认真对待妮娜的警告。" }, next: 15 },
+          { label: { en: "Decide she may be projecting her brother's experience.", zh: "认为她可能把哥哥的经历投射得太重了。" }, next: 15 }
+        ]
+      },
+      14: {
+        kicker: { en: "Section 14", zh: "第 14 节" },
+        title: { en: "Tomas's Fear", zh: "托马斯的恐惧" },
+        text: {
+          en: [
+            "Tomas lowers his voice. Westbridge reviews scholarship students closely, he says. The program coordinator calls it accountability.",
+            "'Continued placement depends on full engagement with the school's expectations,' Tomas explains.",
+            "Maya hears the threat beneath the wording. Tomas does too."
+          ],
+          zh: [
+            "托马斯压低声音。他说，西桥学院会更仔细地审查奖学金学生。项目负责人把这称作“责任机制”。",
+            "托马斯解释道：‘能否继续保留名额，取决于是否全面配合学校的期待。’",
+            "玛雅听出了这句话里的威胁。托马斯也听出来了。"
+          ]
+        },
+        note: { en: "Scholarship students may face a sharper version of Westbridge's standards.", zh: "奖学金学生承受的压力，可能比其他人更大。" },
+        choices: [
+          { label: { en: "Remember this conversation carefully.", zh: "牢牢记住这段对话。" }, next: 15 },
+          { label: { en: "Reassure him that high achievers rarely have problems.", zh: "安慰他，优秀学生通常不会出问题。" }, next: 15 }
+        ]
+      },
+      15: {
+        kicker: { en: "Section 15", zh: "第 15 节" },
+        title: { en: "The Performance Index", zh: "表现指数" },
+        text: {
+          en: [
+            "On the third Friday, every student's tablet displays a new dashboard: Westbridge Performance Index.",
+            "Maya scores 87. Leo scores 74. Nina scores 89. Tomas scores 93. The categories include academics, assignment reliability, classroom conduct, collaboration, emotional regulation, and institutional alignment.",
+            "The school explains the tiers. Ninety and above earns Distinction. Sixty to sixty-nine triggers Advisory Status. Below sixty initiates Formal Review."
+          ],
+          zh: [
+            "第三个周五，每名学生的平板上都出现了一个新面板：西桥学院表现指数。",
+            "玛雅得分 87，利奥 74，妮娜 89，托马斯 93。评分项目包括学业成绩、作业可靠性、课堂行为、协作能力、情绪调节，以及机构契合度。",
+            "学校解释了等级制度：90 分以上进入卓越等级；60 至 69 分进入辅导观察；低于 60 分则启动正式审查。"
+          ]
+        },
+        quote: { en: "Numbers remove confusion. Clarity protects students.", zh: "成绩不公开，为了保护学生。" },
+        note: { en: "Formal Review begins below 60.", zh: "低于 60 分会启动正式审查。" },
+        choices: [
+          { label: { en: "Try to maximize your score from now on.", zh: "从现在起尽量把分数刷到最高。" }, next: 16 },
+          { label: { en: "Ask what institutional alignment actually means.", zh: "询问“机构契合度”到底是什么意思。" }, next: 17 },
+          { label: { en: "Decide the system is overdramatic but harmless.", zh: "认为这套系统虽然夸张，但应该没有恶意。" }, next: 18 }
+        ]
+      },
+      16: {
+        kicker: { en: "Section 16", zh: "第 16 节" },
+        title: { en: "Playing the Game", zh: "学会游戏规则" },
+        text: {
+          en: [
+            "Maya submits homework early, speaks in measured tones, and checks class expectations twice before each lesson. Her next score rises to 91.",
+            "A gold banner appears: Distinction Tier Achieved. Her mother is delighted. A teacher praises Maya's rapid adjustment to Westbridge culture.",
+            "It feels good. It also feels slightly like being rewarded for becoming easier to sort."
+          ],
+          zh: [
+            "玛雅开始提前交作业，说话更克制，每节课前都把要求检查两遍。下一周，她的分数升到了 91。",
+            "屏幕上跳出一条金色横幅：已进入卓越等级。母亲非常高兴，老师也夸她迅速适应了西桥文化。",
+            "这种感觉确实不错。只是她隐约觉得，自己像是在因为“更容易被分类”而受到奖励。"
+          ]
+        },
+        choices: [
+          { label: { en: "Accept the praise and lean into the system.", zh: "接受赞美，并进一步顺着这套系统前进。" }, next: 19 },
+          { label: { en: "Keep performing well, but remain cautious.", zh: "继续保持优秀，但心里留一分警惕。" }, next: 19 }
+        ]
+      },
+      17: {
+        kicker: { en: "Section 17", zh: "第 17 节" },
+        title: { en: "Asking the Wrong Question", zh: "问了不该问的问题" },
+        text: {
+          en: [
+            "Maya asks her advisor what institutional alignment measures. The advisor says it reflects receptiveness to feedback, participation in culture, and willingness to grow.",
+            "'How is that different from conduct?' Maya asks. The advisor says it is broader. Maya replies, 'Broad enough to mean anything?'",
+            "Her next report includes a note: Occasional adversarial framing of procedural inquiry."
+          ],
+          zh: [
+            "玛雅问导师，“机构契合度”究竟在衡量什么。导师说，它反映学生是否接受反馈、是否参与学校文化、是否愿意成长。",
+            "玛雅问：‘那它和行为规范有什么不同？’导师说，它更宽。玛雅接着问：‘宽到可以代表任何东西吗？’",
+            "下一份报告里，她多了一条备注：偶尔以对抗性方式讨论流程问题。"
+          ]
+        },
+        note: { en: "Questions about the system can themselves become entries in the system.", zh: "对制度的提问，本身也会被制度记上一笔。" },
+        choices: [
+          { label: { en: "Drop the subject.", zh: "不再继续追问。" }, next: 20 },
+          { label: { en: "Keep the phrase in mind.", zh: "把那条备注记在心里。" }, next: 20 }
+        ]
+      },
+      18: {
+        kicker: { en: "Section 18", zh: "第 18 节" },
+        title: { en: "Leo's Interpretation", zh: "利奥的理解" },
+        text: {
+          en: [
+            "Leo studies the dashboard and says, 'So the school has assigned numbers to our personalities.'",
+            "Tomas corrects him. 'To performance.' Leo points at emotional regulation. 'My personality sometimes includes emotions.'",
+            "Nina warns them not to joke about the metrics before understanding their use."
+          ],
+          zh: [
+            "利奥盯着评分面板，说：‘所以学校现在给我们的性格也打分了。’",
+            "托马斯纠正他：‘给表现打分。’利奥指向“情绪调节”那一栏。‘我的性格偶尔确实包含情绪。’",
+            "妮娜提醒他们，在还没弄清这些指标真正用途之前，最好不要拿它们开玩笑。"
+          ]
+        },
+        choices: [
+          { label: { en: "Agree with Nina that the system deserves caution.", zh: "同意妮娜，这套系统值得警惕。" }, next: 21 },
+          { label: { en: "Side with Leo and make fun of the dashboard.", zh: "站在利奥这边，继续吐槽评分面板。" }, next: 21 }
+        ]
+      },
+      19: {
+        kicker: { en: "Section 19", zh: "第 19 节" },
+        title: { en: "A Taste of Privilege", zh: "特权的味道" },
+        text: {
+          en: [
+            "Distinction Tier grants Maya access to the upper study lounge: quiet, sunlit, stocked with tea, and insulated from the rest of the school.",
+            "A prefect greets her with the phrase, 'Welcome to the level above expectation.'",
+            "A week later, a student in algebra named Caleb Ross receives a score of 58."
+          ],
+          zh: [
+            "卓越等级让玛雅获得了高层学习室的权限：安静、明亮、备有热茶，而且仿佛与普通校园隔离开来。",
+            "一名学生干部迎接她时说：‘欢迎来到高于期待的层级。’",
+            "一周后，代数课上的学生凯勒布·罗斯得了 58 分。"
+          ]
+        },
+        choices: [
+          { label: { en: "Notice Caleb's fear immediately.", zh: "立刻注意到凯勒布的恐惧。" }, next: 22 },
+          { label: { en: "Focus on your own report first.", zh: "先看自己的报告。" }, next: 22 }
+        ]
+      },
+      20: {
+        kicker: { en: "Section 20", zh: "第 20 节" },
+        title: { en: "The Vague Boundary", zh: "模糊的边界" },
+        text: {
+          en: [
+            "Maya becomes attentive to the school's language. Mistakes are developmental signals. Late work is reliability drift. Disagreement can become friction with guided outcomes.",
+            "Westbridge never sounds angry. That is part of the unease.",
+            "Then Caleb Ross receives Formal Review after poor quiz results and a late assignment."
+          ],
+          zh: [
+            "玛雅开始留意学校使用的措辞。错误叫“发展信号”，迟交作业叫“可靠性漂移”，意见不同则可能被写成“与引导性成果产生摩擦”。",
+            "西桥学院从不显得愤怒。这恰恰令人不安。",
+            "随后，凯勒布·罗斯因为几次测验失利和一次迟交作业，被送入正式审查。"
+          ]
+        },
+        choices: [
+          { label: { en: "Watch him carefully.", zh: "仔细关注他的情况。" }, next: 22 },
+          { label: { en: "Tell yourself the review must be supportive.", zh: "告诉自己，审查应该只是帮助机制。" }, next: 22 }
+        ]
+      },
+      21: {
+        kicker: { en: "Section 21", zh: "第 21 节" },
+        title: { en: "The Joke That Lingers", zh: "挥之不去的玩笑" },
+        text: {
+          en: [
+            "Leo draws a fake Performance Index on scrap paper: Breathing Efficiency 82. Approved Enthusiasm 67. Chair Alignment: Concerning.",
+            "Maya laughs, but Nina tears the paper in half. 'You think systems are funny until they are deciding what happens to you.'",
+            "The next morning, Caleb Ross appears pale in mathematics. A red review notice glows on his tablet."
+          ],
+          zh: [
+            "利奥在废纸上画了一个假的表现指数：呼吸效率 82，合规热情 67，坐姿对齐度：令人担忧。",
+            "玛雅笑出了声，妮娜却把纸撕成两半。‘制度看起来好笑，直到它开始决定你会发生什么。’",
+            "第二天早上，凯勒布在数学课上脸色苍白。他的平板上亮着红色审查通知。"
+          ]
+        },
+        choices: [
+          { label: { en: "Ask him whether he is okay.", zh: "问他是否还好。" }, next: 22 },
+          { label: { en: "Let him keep his privacy.", zh: "不去打扰，给他一点空间。" }, next: 22 }
+        ]
+      },
+      22: {
+        kicker: { en: "Section 22", zh: "第 22 节" },
+        title: { en: "Caleb's Review", zh: "凯勒布的审查" },
+        text: {
+          en: [
+            "Caleb failed two algebra quizzes and uploaded a history assignment four hours late after misunderstanding the portal deadline.",
+            "His tablet reads: Formal Review Required.",
+            "The handbook says Formal Review evaluates whether Westbridge remains the best educational environment for a student. It sounds like help. It does not look like help."
+          ],
+          zh: [
+            "凯勒布两次数学小测没考好，又因为误解了平台截止时间，把历史作业晚交了四个小时。",
+            "他的平板上写着：需要正式审查。",
+            "学生手册说，正式审查是为了判断西桥学院是否仍然是该学生最合适的教育环境。听上去像帮助。看上去却不像。"
+          ]
+        },
+        choices: [
+          { label: { en: "Approach Caleb and offer support.", zh: "走向凯勒布，表示愿意支持他。" }, next: 23 },
+          { label: { en: "Assume staff know more than students do.", zh: "相信教职员掌握的信息一定比学生更多。" }, next: 24 },
+          { label: { en: "Ask the math teacher publicly what Formal Review means.", zh: "当众问数学老师“正式审查”到底意味着什么。" }, next: 25 }
+        ]
+      },
+      23: {
+        kicker: { en: "Section 23", zh: "第 23 节" },
+        title: { en: "Caleb's Fear", zh: "凯勒布的恐惧" },
+        text: {
+          en: [
+            "Caleb waits until the corridor empties before speaking. His cousin knew someone who got Formal Review. They were gone the next week.",
+            "'Gone?' Maya asks. Caleb shrugs miserably. 'Transferred. Expelled. Whatever Westbridge calls it.'",
+            "He only failed quizzes, but he suspects the school counts whether it thinks a student belongs."
+          ],
+          zh: [
+            "凯勒布等走廊没人才开口。他表亲认识一个曾经进入正式审查的人。那个人下一周就不见了。",
+            "玛雅问：‘不见了？’凯勒布勉强耸肩。‘转学。开除。随便西桥学院怎么叫吧。’",
+            "他只是几次测验没考好，却怀疑学校真正考虑的，是它认不认为你属于这里。"
+          ]
+        },
+        note: { en: "Students already associate Formal Review with disappearance.", zh: "学生们已经把正式审查与“消失”联系在一起。" },
+        choices: [
+          { label: { en: "Promise to check on him Monday.", zh: "答应周一再来看他。" }, next: 26 },
+          { label: { en: "Tell him not to assume the worst.", zh: "告诉他不要先往最坏处想。" }, next: 26 }
+        ]
+      },
+      24: {
+        kicker: { en: "Section 24", zh: "第 24 节" },
+        title: { en: "Trusting Procedure", zh: "相信流程" },
+        text: {
+          en: [
+            "Maya decides not to interfere. Caleb's file may contain problems she knows nothing about. Institutions sometimes see patterns individuals do not.",
+            "On Monday, his chair is empty.",
+            "By lunch, his locker is cleaned out."
+          ],
+          zh: [
+            "玛雅决定不插手。凯勒布的档案里或许有她不知道的问题。机构有时确实能看到个人看不到的整体模式。",
+            "周一，他的座位空了。",
+            "午餐前，他的储物柜已经被清空。"
+          ]
+        },
+        choices: [
+          { label: { en: "Feel a chill and start asking questions.", zh: "心里一凉，开始追问。" }, next: 27 },
+          { label: { en: "Assume the decision was justified.", zh: "认为学校一定有正当理由。" }, next: 27 }
+        ]
+      },
+      25: {
+        kicker: { en: "Section 25", zh: "第 25 节" },
+        title: { en: "The Public Question", zh: "当众提出的问题" },
+        text: {
+          en: [
+            "In algebra, Maya asks what happens during Formal Review. Mr. Ivers replies, 'A holistic assessment of educational suitability.'",
+            "'Does that mean expulsion?' Maya asks. Several students look up. Mr. Ivers says not every administrative process benefits from speculative dramatization.",
+            "That afternoon, Maya receives a note: Potentially disruptive inquiry during instructional sequence."
+          ],
+          zh: [
+            "代数课上，玛雅问正式审查期间会发生什么。艾弗斯老师回答：‘将对教育适配性进行整体评估。’",
+            "玛雅继续问：‘那是不是意味着开除？’几名学生抬起头。艾弗斯老师说，并不是每一项行政流程都适合被戏剧化猜测。",
+            "当天下午，玛雅收到一条备注：教学流程中存在潜在干扰性提问。"
+          ]
+        },
+        note: { en: "A direct question about expulsion is labeled disruptive.", zh: "直接询问“是否会被开除”，会被标记为干扰性行为。" },
+        choices: [
+          { label: { en: "Feel guilty that you asked too little.", zh: "懊悔自己问得还不够。" }, next: 28 },
+          { label: { en: "Feel angry that even the question was penalized.", zh: "愤怒于连提问本身都会被惩罚。" }, next: 28 }
+        ]
+      },
+      26: {
+        kicker: { en: "Section 26", zh: "第 26 节" },
+        title: { en: "The Empty Locker", zh: "空掉的储物柜" },
+        text: {
+          en: [
+            "Monday arrives. Caleb is not in algebra. His desk has been straightened. By lunch, his locker stands open and empty, his nameplate removed.",
+            "When Maya checks the student directory, his profile no longer appears.",
+            "It is as if Westbridge edited him out overnight."
+          ],
+          zh: [
+            "周一到了。凯勒布没有出现在代数课上。他的课桌被摆得整整齐齐。午餐时，他的储物柜敞开着，里面空无一物，名牌也被摘走了。",
+            "玛雅查看学生目录，发现他的个人页面已经不存在。",
+            "仿佛西桥学院在一夜之间把他从现实里删掉了。"
+          ]
+        },
+        note: { en: "Caleb vanishes after Formal Review.", zh: "凯勒布在正式审查后消失了。" },
+        choices: [
+          { label: { en: "Bring it up at lunch with Leo, Nina, and Tomas.", zh: "午餐时和利奥、妮娜、托马斯谈起这件事。" }, next: 30 },
+          { label: { en: "Search the handbook first for transition policies.", zh: "先去学生手册里查“转向别处”的政策。" }, next: 29 }
+        ]
+      },
+      27: {
+        kicker: { en: "Section 27", zh: "第 27 节" },
+        title: { en: "The Polite Vanishing", zh: "礼貌的消失" },
+        text: {
+          en: [
+            "The school makes no announcement about Caleb. His absence is treated as a solved administrative detail.",
+            "A replacement name appears in the algebra seating chart two days later.",
+            "Maya feels a small discomfort at that speed, like discovering a locked door in a familiar room."
+          ],
+          zh: [
+            "学校没有对凯勒布作任何公告。他的缺席被当成一项已经处理完毕的行政细节。",
+            "两天后，代数课座位表上出现了一个新的名字，填补了他的位置。",
+            "那种速度让玛雅感到不舒服，像是在熟悉的房间里突然发现一扇一直锁着的门。"
+          ]
+        },
+        note: { en: "Westbridge replaces removed students quickly and quietly.", zh: "西桥学院会迅速而安静地替换被移除的学生。" },
+        choices: [
+          { label: { en: "Raise the issue with friends.", zh: "和朋友们谈起这个问题。" }, next: 30 },
+          { label: { en: "Suppress the unease and keep excelling.", zh: "压下不安，继续保持优异。" }, next: 34 }
+        ]
+      },
+      28: {
+        kicker: { en: "Section 28", zh: "第 28 节" },
+        title: { en: "The Teacher's Silence", zh: "老师的沉默" },
+        text: {
+          en: [
+            "When Maya asks Mr. Ivers privately whether Caleb was expelled, he says, 'Westbridge never acts without care.'",
+            "'That is not an answer,' Maya replies. Mr. Ivers answers, 'It is the answer I am authorized to give.'",
+            "The school's adults have learned how to end conversations without appearing hostile."
+          ],
+          zh: [
+            "玛雅私下问艾弗斯老师，凯勒布是否被开除了。老师说：‘西桥学院做任何决定都经过慎重考虑。’",
+            "玛雅回答：‘这不是答案。’艾弗斯老师说：‘这是我被授权给出的答案。’",
+            "学校里的成年人已经学会如何在不显得敌意的情况下终止一段对话。"
+          ]
+        },
+        choices: [
+          { label: { en: "Discuss this with friends.", zh: "和朋友们讨论这件事。" }, next: 30 },
+          { label: { en: "Record the exchange in a notebook.", zh: "把这段对话写进笔记本。" }, next: 35 }
+        ]
+      },
+      29: {
+        kicker: { en: "Section 29", zh: "第 29 节" },
+        title: { en: "The Handbook Language", zh: "学生手册的措辞" },
+        text: {
+          en: [
+            "Maya searches the handbook and finds only phrases: educational transition, continuation concern, program compatibility, demonstrated readiness for Westbridge standards.",
+            "No sentence says plainly that a student can be removed for low performance.",
+            "No sentence denies it either."
+          ],
+          zh: [
+            "玛雅翻查学生手册，只找到一串词组：教育转向、续读风险、项目适配性、对西桥标准的准备程度。",
+            "没有一句话直接说，学生会因为表现不佳而被移除。",
+            "也没有一句话否认这一点。"
+          ]
+        },
+        note: { en: "Westbridge uses vague language where clarity would reveal brutality.", zh: "凡是清楚表达会暴露残酷之处，西桥学院就改用模糊措辞。" },
+        choices: [
+          { label: { en: "Bring your findings to the lunch table.", zh: "把发现带到午餐桌上讨论。" }, next: 30 },
+          { label: { en: "Decide the wording proves nothing.", zh: "认为这些措辞并不能证明什么。" }, next: 34 }
+        ]
+      },
+      30: {
+        kicker: { en: "Section 30", zh: "第 30 节" },
+        title: { en: "The Choice After Erin", zh: "艾琳离开后的选择" },
+        text: {
+          en: [
+            "Caleb is gone. Soon after, Erin Walsh vanishes too after anxiety during presentations becomes a series of performance notes and finally Formal Review.",
+            "At lunch, Leo says, 'They are not helping students fail less. They are removing anyone who fails visibly.' Nina does not argue. Tomas stares at his food and says, 'Knowing that does not tell us what to do.'",
+            "Maya looks around the bright cafeteria—the polished floor, the faculty supervisors, the cameras fixed quietly above the exits. Westbridge is not merely strict. It is a machine. And now she must decide how to live inside it."
+          ],
+          zh: [
+            "凯勒布不见了。没过多久，艾琳·沃尔什也消失了——她在演讲中的焦虑被写成一连串表现问题，最后进入正式审查。",
+            "午餐时，利奥说：‘他们不是在帮助学生少失败。他们是在移除那些失败得太明显的人。’妮娜没有反驳。托马斯盯着餐盘，说：‘知道这一点，也不代表我们知道该怎么办。’",
+            "玛雅环顾明亮的食堂：打磨过的地面、巡视的教职员、安静固定在出口上方的摄像头。西桥学院不只是严格。它是一台机器。现在，她必须决定如何在机器内部活下去。"
+          ]
+        },
+        quote: { en: "Choose the shape of Maya's middle path.", zh: "选择玛雅在故事中的道路。" },
+        choices: [
+          { label: { en: "Keep your head down and survive.", zh: "低头求生。" }, next: 31, route: ROUTES.SURVIVE },
+          { label: { en: "Investigate what Westbridge is really doing.", zh: "调查西桥学院真正做了什么。" }, next: 40, route: ROUTES.INVESTIGATE },
+          { label: { en: "Start resisting openly.", zh: "开始公开反抗。" }, next: 50, route: ROUTES.RESIST }
+        ]
+      },
+      31: {
+        kicker: { en: "Section 31", zh: "第 31 节" },
+        title: { en: "The Safe Student", zh: "安全的学生" },
+        text: {
+          en: [
+            "Maya decides outrage will not help anyone if it gets her removed next. She studies harder, speaks carefully, asks fewer questions, and gives answers that are intelligent without sounding confrontational.",
+            "Her Performance Index rises to 93.",
+            "Her advisor praises her 'maturity under complexity.' Maya dislikes the phrase, but she accepts the compliment."
+          ],
+          zh: [
+            "玛雅决定，如果愤怒只会让自己成为下一个被移除的人，那它帮不了任何人。她更努力学习，说话更谨慎，减少提问，回答问题时既聪明又不显得对抗。",
+            "她的表现指数升到了 93。",
+            "导师夸她“在复杂环境中展现出成熟”。玛雅不喜欢这个说法，但还是接受了赞美。"
+          ]
+        },
+        choices: [
+          { label: { en: "Try to convince Leo to be more careful too.", zh: "也劝利奥更小心一些。" }, next: 32 },
+          { label: { en: "Focus entirely on your own survival.", zh: "彻底把注意力放在自保上。" }, next: 33 }
+        ]
+      },
+      32: {
+        kicker: { en: "Section 32", zh: "第 32 节" },
+        title: { en: "Warning Leo", zh: "警告利奥" },
+        text: {
+          en: [
+            "'You need to stop provoking them,' Maya tells Leo after physics.",
+            "'I asked why a correct answer was marked wrong.' Maya says she knows, but the school does not care how right he is if it decides he is difficult.",
+            "'So the lesson is to become inaccurate politely?' Leo asks. Maya answers, 'The lesson is to stay.'"
+          ],
+          zh: [
+            "物理课后，玛雅对利奥说：‘你不能再刺激他们了。’",
+            "利奥回答：‘我只是问为什么正确答案被判错。’玛雅说她知道，但如果学校决定他“难以管理”，正确与否就不再重要。",
+            "利奥问：‘所以这门课真正教的是，礼貌地变得不准确？’玛雅回答：‘真正教的是，先留下来。’"
+          ]
+        },
+        choices: [
+          { label: { en: "Help Leo craft a more obedient persona.", zh: "帮助利奥打造一个更服从的形象。" }, next: 34 },
+          { label: { en: "Realize you hate what you are saying.", zh: "意识到自己厌恶刚才说出的那番话。" }, next: 35 }
+        ]
+      },
+      33: {
+        kicker: { en: "Section 33", zh: "第 33 节" },
+        title: { en: "Distinction Tier", zh: "卓越等级" },
+        text: {
+          en: [
+            "Maya sinks deeper into Westbridge's rewards. She gains access to faculty luncheons, represents the school on tours, and receives praise for polished essays.",
+            "The more successful she becomes, the harder it is to criticize the system that rewards her.",
+            "Then Tomas quietly asks, 'Do you ever wonder who paid for your calm?'"
+          ],
+          zh: [
+            "玛雅更深入地接受西桥学院提供的奖励。她参加教师午餐会，在招生参观中代表学校，因措辞成熟的文章而不断受到表扬。",
+            "她越成功，就越难批评那套正在奖励她的制度。",
+            "直到托马斯低声问她：‘你有没有想过，你的平静是由谁付出的代价？’"
+          ]
+        },
+        choices: [
+          { label: { en: "Defend yourself.", zh: "为自己辩护。" }, next: 36 },
+          { label: { en: "Let the question bother you.", zh: "让这个问题留在心里发酵。" }, next: 35 }
+        ]
+      },
+      34: {
+        kicker: { en: "Section 34", zh: "第 34 节" },
+        title: { en: "Leo Tries to Shrink", zh: "利奥试着缩小自己" },
+        text: {
+          en: [
+            "Leo stops joking in class. He does not challenge teachers. He rewrites comments before submitting them. His tie stays neat. His hands remain still.",
+            "His score rises slightly. Teachers praise his improved focus.",
+            "Then he fails a history essay after misreading the prompt, and his score falls beneath 60 anyway."
+          ],
+          zh: [
+            "利奥不再在课堂上开玩笑，不再当面质疑老师，提交讨论评论前会反复重写。他的领带始终端正，双手也尽量保持安静。",
+            "他的分数略有上升。老师夸他注意力有所改善。",
+            "然而他因为误读题目写偏了一篇历史论文，分数还是跌破了 60。"
+          ]
+        },
+        choices: [
+          { label: { en: "Tell Leo to accept the review quietly.", zh: "告诉利奥安静接受审查。" }, next: "E1" },
+          { label: { en: "Realize obedience never truly protected him.", zh: "意识到顺从从来没有真正保护过他。" }, next: 35 }
+        ]
+      },
+      35: {
+        kicker: { en: "Section 35", zh: "第 35 节" },
+        title: { en: "The Cost of Safety", zh: "安全的代价" },
+        text: {
+          en: [
+            "Maya understands that survival has a price. Even when students obey, Westbridge remembers what they once were. A single mistake can activate a file that has been patiently growing for months.",
+            "Leo receives Formal Review.",
+            "Maya's own score remains excellent. That feels shameful."
+          ],
+          zh: [
+            "玛雅终于明白，求生是有代价的。即使学生学会顺从，西桥学院也会记住他们曾经是什么样子。一次失误，就足以激活一份已经悄悄积累了几个月的档案。",
+            "利奥进入正式审查。",
+            "而玛雅自己的分数依旧优秀。这让她感到羞耻。"
+          ]
+        },
+        choices: [
+          { label: { en: "Break from the safe path and help Leo fight.", zh: "离开安全路线，帮助利奥反击。" }, next: 43 },
+          { label: { en: "Stay silent and protect yourself.", zh: "保持沉默，保护自己。" }, next: "E4" }
+        ]
+      },
+      36: {
+        kicker: { en: "Section 36", zh: "第 36 节" },
+        title: { en: "The Defense of Excellence", zh: "卓越的辩护" },
+        text: {
+          en: [
+            "Maya tells Tomas, 'I did not create the system.' Tomas replies, 'No. But you are becoming good at benefiting from it.'",
+            "That evening, Headmaster Vey invites Maya to join a Student Leadership Advisory Circle. The invitation praises her balanced judgment and alignment with institutional values.",
+            "The school is offering her a place closer to the machinery."
+          ],
+          zh: [
+            "玛雅对托马斯说：‘这套制度又不是我建立的。’托马斯回答：‘不是。但你越来越擅长从它里面获益。’",
+            "当晚，维伊校长邀请玛雅加入“学生领导力咨询圈”。邀请函称赞她判断平衡、价值观与学校高度一致。",
+            "学校正在向她提供一个更靠近机器核心的位置。"
+          ]
+        },
+        choices: [
+          { label: { en: "Accept Vey's invitation.", zh: "接受维伊校长的邀请。" }, next: "E8" },
+          { label: { en: "Decline and reconsider everything.", zh: "拒绝邀请，重新审视一切。" }, next: 35 }
+        ]
+      },
+      40: {
+        kicker: { en: "Section 40", zh: "第 40 节" },
+        title: { en: "The Notebook", zh: "笔记本" },
+        text: {
+          en: [
+            "Maya begins documenting everything: Caleb's disappearance, Erin's removal, the odd phrases in disciplinary notes, the way staff describe expulsion as transition.",
+            "Nina approves immediately. 'Memory is not enough,' she says. 'The school has records. We need records too.'",
+            "The investigation begins quietly, in handwriting."
+          ],
+          zh: [
+            "玛雅开始记录一切：凯勒布的消失、艾琳的离开、纪律备注里那些古怪的词，以及教职员如何把开除说成“转向更合适的环境”。",
+            "妮娜立刻认可。她说：‘记忆不够。学校有档案，我们也需要档案。’",
+            "调查就这样悄悄开始了，先从手写笔记开始。"
+          ]
+        },
+        note: { en: "Maya begins building a parallel record of Westbridge's actions.", zh: "玛雅开始建立一份与学校档案相对照的私人记录。" },
+        choices: [
+          { label: { en: "Work closely with Nina.", zh: "与妮娜紧密合作。" }, next: 41 },
+          { label: { en: "Bring Leo into the investigation.", zh: "把利奥也拉进调查。" }, next: 42 }
+        ]
+      },
+      41: {
+        kicker: { en: "Section 41", zh: "第 41 节" },
+        title: { en: "Nina's Pattern", zh: "妮娜发现的疑点" },
+        text: {
+          en: [
+            "Nina compares reports from students willing to trust her. Emotional students lose points rapidly. Scholarship students are reviewed faster. Students who question staff receive vague alignment concerns.",
+            "Wealthier students with similar mistakes are often offered private corrections.",
+            "'This is not academic rigor,' Nina says. 'It is controlled attrition.'"
+          ],
+          zh: [
+            "妮娜比对了多名愿意信任她的学生报告。情绪外露的学生掉分更快，奖学金学生更早进入审查，质疑老师的人则常被写上模糊的“契合度担忧”。",
+            "而犯下类似错误的富裕学生，往往只会得到私下提醒。",
+            "妮娜说：‘这不是学术严格。这是受控淘汰。’"
+          ]
+        },
+        note: { en: "Nina detects patterns suggesting bias and deliberate attrition.", zh: "妮娜发现了偏向性与“有意淘汰”的迹象。" },
+        choices: [
+          { label: { en: "Search for administrative documents that confirm the pattern.", zh: "寻找能确认这些疑点的行政文件。" }, next: 44 },
+          { label: { en: "Gather more student testimony first.", zh: "先收集更多学生证词。" }, next: 45 }
+        ]
+      },
+      42: {
+        kicker: { en: "Section 42", zh: "第 42 节" },
+        title: { en: "Leo Joins the Search", zh: "利奥加入调查" },
+        text: {
+          en: [
+            "Leo studies how official reports translate real events into administrative narratives. A disagreement becomes resistance. Anxiety becomes instability. Humor becomes disruption.",
+            "'They are translating personalities into liabilities,' he says.",
+            "Then he receives another conduct note after challenging a physics grade."
+          ],
+          zh: [
+            "利奥研究学校如何把真实事件翻译成行政叙事。意见不同会被写成“抵抗”，焦虑会被写成“不稳定”，幽默则会被写成“干扰”。",
+            "他说：‘他们正在把性格翻译成风险。’",
+            "随后，他因为质疑一次物理评分，又收到了一条行为备注。"
+          ]
+        },
+        note: { en: "Westbridge rewrites ordinary behavior into institutional risk language.", zh: "西桥学院会把某些行为改写成制度风险。" },
+        choices: [
+          { label: { en: "Help Leo protect himself while investigating.", zh: "在调查的同时，帮助利奥尽量保护自己。" }, next: 46 },
+          { label: { en: "Use his report as evidence of the system in action.", zh: "把他的报告当作制度正在运作的证据。" }, next: 45 }
+        ]
+      },
+      43: {
+        kicker: { en: "Section 43", zh: "第 43 节" },
+        title: { en: "The Back Row Forms", zh: "后排同盟成立" },
+        text: {
+          en: [
+            "Maya, Nina, Leo, and several others begin meeting in unused classrooms and overlooked library corners. They call themselves the Back Row.",
+            "Not because they are weak students. Because Westbridge quietly places its problem students farther from the center of the room.",
+            "The group starts collecting review letters, report comments, expulsion timelines, and contradictions between events and official summaries."
+          ],
+          zh: [
+            "玛雅、妮娜、利奥和另外几名学生开始在空教室与图书馆不起眼的角落碰面。他们给自己取名为“后排同盟”。",
+            "不是因为他们是差生，而是因为西桥学院会悄悄把“有问题的学生”安排到教室更边缘的位置。",
+            "这个小组开始收集审查通知、报告备注、学生被移除的时间线，以及真实事件与官方总结之间的矛盾。"
+          ]
+        },
+        note: { en: "The Back Row becomes an organized resistance network.", zh: "后排同盟成为一个有组织的抵抗网络。" },
+        choices: [
+          { label: { en: "Search administration records.", zh: "调查行政档案。" }, next: 44 },
+          { label: { en: "Build the testimony archive first.", zh: "先建立证词档案。" }, next: 45 }
+        ]
+      },
+      44: {
+        kicker: { en: "Section 44", zh: "第 44 节" },
+        title: { en: "The Folder", zh: "那份文件夹" },
+        text: {
+          en: [
+            "While delivering a faculty packet, Maya glimpses an open administrative folder: Retention Quality Review — Term 1.",
+            "Inside are phrases that chill her: Early removals correlate with improved cohort compliance. High emotional visibility may destabilize performance culture. Financial aid dependence combined with noncompliance indicators.",
+            "One anonymized case clearly describes Leo. His removal may have been planned before any final mistake."
+          ],
+          zh: [
+            "一次替老师递送材料时，玛雅瞥见了一份敞开的行政文件夹：《第一学期保留质量审查》。",
+            "里面的句子让她心里发冷：早期移除与群体服从度提升相关。高情绪可见性可能破坏绩效文化。经济资助依赖与不服从指标并存。",
+            "其中一个匿名案例明显描述的就是利奥。他的离开，也许早在最后一次犯错之前就已经被计划好了。"
+          ]
+        },
+        quote: {
+          en: "EARLY REMOVALS CORRELATE WITH IMPROVED COHORT COMPLIANCE.",
+          zh: "早期移除与群体服从度提升相关。"
+        },
+        note: { en: "Maya discovers internal language proving removals are strategic, not merely supportive.", zh: "玛雅发现了内部措辞，证明“移除学生”是策略，而不只是帮助。" },
+        choices: [
+          { label: { en: "Photograph the documents.", zh: "把文件拍下来。" }, next: 47 },
+          { label: { en: "Memorize key phrases and leave before being caught.", zh: "记住关键句子，在被发现前离开。" }, next: 48 }
+        ]
+      },
+      45: {
+        kicker: { en: "Section 45", zh: "第 45 节" },
+        title: { en: "Stories From the Removed", zh: "被移除者的故事" },
+        text: {
+          en: [
+            "The Back Row contacts families of former students. Caleb's mother says Westbridge made her son feel defective for needing slower instruction. Erin's father says the school described panic as failure to build presentation readiness.",
+            "Nina's brother agrees to share how his depression was reframed as misalignment.",
+            "Their stories are powerful. But stories can be dismissed as bitterness. Maya still needs the school's own words."
+          ],
+          zh: [
+            "后排同盟联系了曾经离开的学生家庭。凯勒布的母亲说，西桥学院让她的儿子觉得自己因为需要慢一点的讲解而“有缺陷”。艾琳的父亲说，学校把恐慌描述成“未能建立演示准备度”。",
+            "妮娜的哥哥也同意讲述，自己的抑郁是如何被重新包装成“与学校不契合”。",
+            "这些故事很有力量。但故事可以被指责为怨气。玛雅仍然需要学校自己的文字。"
+          ]
+        },
+        note: { en: "Former students provide testimony, but testimony alone may be easier for Westbridge to dismiss.", zh: "离开的学生与家庭提供了证词，但仅凭证词，西桥学院仍可能轻易否认。" },
+        choices: [
+          { label: { en: "Risk entering the records area for proof.", zh: "冒险进入档案区域寻找证据。" }, next: 44 },
+          { label: { en: "Prepare a testimony-based exposure without documents.", zh: "在没有文件的情况下，先用证词进行曝光。" }, next: "E7" }
+        ]
+      },
+      46: {
+        kicker: { en: "Section 46", zh: "第 46 节" },
+        title: { en: "Leo's File Thickens", zh: "利奥的档案越来越厚" },
+        text: {
+          en: [
+            "Maya urges Leo to stay cautious, but the school has already begun building a case around him. Every incident now appears in reports as part of a pattern.",
+            "When Leo misreads a history exam prompt and scores poorly, his Performance Index falls to 57.",
+            "Formal Review begins. The Back Row realizes time is running out."
+          ],
+          zh: [
+            "玛雅劝利奥继续谨慎，可学校早已开始围绕他搭建一套“证据”。每一件小事，如今都被写进报告，成为某种“持续模式”的一部分。",
+            "利奥因为误读历史考试题目而考砸后，表现指数跌到 57。",
+            "正式审查启动。后排同盟意识到，时间不多了。"
+          ]
+        },
+        choices: [
+          { label: { en: "Use Leo's case as the reason to expose everything.", zh: "以利奥的案例为契机，揭开一切。" }, next: 49 },
+          { label: { en: "Try to save Leo privately first.", zh: "先尝试私下救下利奥。" }, next: "E6" }
+        ]
+      },
+      47: {
+        kicker: { en: "Section 47", zh: "第 47 节" },
+        title: { en: "Photographic Proof", zh: "照片证据" },
+        text: {
+          en: [
+            "Maya photographs the folder page by page. The images are imperfect but legible. There is language about removals improving compliance. There are risk markers for scholarship students. There is a note about peer influence before upper-year escalation.",
+            "When she rejoins the Back Row, no one speaks for several seconds.",
+            "Nina finally says, 'Now they cannot call it coincidence.'"
+          ],
+          zh: [
+            "玛雅一页一页拍下文件。照片并不完美，但足够清晰。里面写着移除学生如何提升服从度、奖学金学生的风险标记，以及在高年级影响力扩大前控制同伴影响。",
+            "她回到后排同盟时，所有人沉默了几秒。",
+            "妮娜最后说：‘现在他们不能再把这一切说成巧合了。’"
+          ]
+        },
+        note: { en: "The Back Row gains hard documentary proof.", zh: "后排同盟获得了坚实的书面证据。" },
+        choices: [
+          { label: { en: "Leak the documents during Founders' Gala.", zh: "在校晚会上公开文件。" }, next: 49 },
+          { label: { en: "Coordinate with adults, parents, and legal support first.", zh: "先与成年人、家长协调，并争取法律支持。" }, next: "E9" }
+        ]
+      },
+      48: {
+        kicker: { en: "Section 48", zh: "第 48 节" },
+        title: { en: "Memory Without Proof", zh: "没有证据的记忆" },
+        text: {
+          en: [
+            "Maya leaves the folder untouched, terrified of being caught. She writes down every phrase from memory that night.",
+            "Nina believes her. Leo believes her. The Back Row believes her. Others may not.",
+            "Gabrielle says what everyone knows: 'Without copies, Westbridge can deny everything.'"
+          ],
+          zh: [
+            "玛雅没有碰那份文件，害怕自己会被当场抓住。那天晚上，她凭记忆写下了每一句关键措辞。",
+            "妮娜相信她。利奥相信她。后排同盟相信她。但其他人未必。",
+            "加布里埃尔说出了大家都明白的事实：‘没有副本，西桥学院可以否认一切。’"
+          ]
+        },
+        choices: [
+          { label: { en: "Risk returning to retrieve the documents later.", zh: "之后冒险返回，试图取回文件证据。" }, next: "E10" },
+          { label: { en: "Continue building the archive without hard proof.", zh: "在没有硬证据的情况下继续建立档案。" }, next: "E5" }
+        ]
+      },
+      49: {
+        kicker: { en: "Section 49", zh: "第 49 节" },
+        title: { en: "Preparing the Exposure", zh: "准备曝光" },
+        text: {
+          en: [
+            "The Back Row plans to interrupt the Founders' Gala presentation and display the internal documents to donors, parents, and press.",
+            "The plan is bold. Too bold, perhaps. Someone appears to inform administration that suspicious organizing is underway. Nina receives Advisory Status. Mei loses media-room access. Gabrielle looks frightened.",
+            "Still, the gala is approaching."
+          ],
+          zh: [
+            "后排同盟计划在校晚会的演示环节插入内部文件，让捐助者、家长和媒体在同一时间看到真相。",
+            "这个计划非常大胆，也许过于大胆。似乎有人把异常组织活动通报给了管理层。妮娜进入辅导观察，梅失去媒体教室权限，加布里埃尔看起来惊恐不安。",
+            "但晚会仍在逼近。"
+          ]
+        },
+        choices: [
+          { label: { en: "Proceed with the public leak.", zh: "继续执行公开曝光计划。" }, next: "E3" },
+          { label: { en: "Abort the gala plan and preserve the evidence for a slower campaign.", zh: "放弃晚会行动，留存证据。" }, next: "E5" }
+        ]
+      },
+      50: {
+        kicker: { en: "Section 50", zh: "第 50 节" },
+        title: { en: "Maya Speaks", zh: "玛雅开口" },
+        text: {
+          en: [
+            "After Erin's disappearance, Maya stops pretending silence is neutral.",
+            "In literature class, when Mrs. Alden assigns an essay on order and freedom, Maya writes: An institution that removes visible struggle does not become excellent. It becomes skilled at hiding evidence of its own failure.",
+            "Mrs. Alden keeps the essay after class. That evening, Maya receives a note: Strong analytical ability; concerning tendency toward institutional generalization."
+          ],
+          zh: [
+            "艾琳消失后，玛雅不再假装沉默是中立。",
+            "文学课上，奥尔登老师布置了一篇关于秩序与自由的文章。玛雅写道：一个会移除可见挣扎者的机构，并不会因此变得卓越。它只是更擅长掩盖自身失败的证据。",
+            "下课后，奥尔登老师留下了那篇文章。当晚，玛雅收到一条备注：分析能力强；存在将个别事件泛化为制度问题的倾向。"
+          ]
+        },
+        note: { en: "Maya's resistance becomes visible in writing.", zh: "玛雅的反抗开始以文字的形式变得可见。" },
+        choices: [
+          { label: { en: "Accept the risk and become more outspoken.", zh: "接受风险，说得更公开。" }, next: 51 },
+          { label: { en: "Pull back slightly, but refuse to apologize for the essay.", zh: "略微收敛，但拒绝为文章道歉。" }, next: 52 }
+        ]
+      },
+      51: {
+        kicker: { en: "Section 51", zh: "第 51 节" },
+        title: { en: "Speaking in Class", zh: "在课堂上发声" },
+        text: {
+          en: [
+            "Maya begins asking questions teachers dislike. Why does asking for help lower a student's resilience score? Why are removals never discussed openly? How can institutional alignment be measured objectively?",
+            "Students begin listening when she speaks. Teachers begin taking notes.",
+            "Leo smiles more around her. Nina warns her that admiration can become evidence against her."
+          ],
+          zh: [
+            "玛雅开始提出老师不喜欢的问题：为什么寻求帮助会让学生的评分下降？为什么学生被移除后从不公开讨论？机构契合度又该如何被客观衡量？",
+            "她发言时，学生们开始认真听。老师们也开始做记录。",
+            "利奥在她身边笑得更多了。妮娜提醒她，别人的钦佩也可能变成学校对付她的证据。"
+          ]
+        },
+        choices: [
+          { label: { en: "Continue becoming a visible critic.", zh: "继续成为明显的批评者。" }, next: 53 },
+          { label: { en: "Channel your resistance into defending specific students, especially Leo.", zh: "把反抗集中到保护具体学生，尤其是利奥身上。" }, next: 54 }
+        ]
+      },
+      52: {
+        kicker: { en: "Section 52", zh: "第 52 节" },
+        title: { en: "The Warning Meeting", zh: "警告式谈话" },
+        text: {
+          en: [
+            "Maya's advisor calls her in. 'You are a gifted student,' the advisor says. 'But students with strong voices must understand their impact.'",
+            "Maya asks whether that means she should stop questioning things. The advisor replies that wisdom includes timing. Maya asks who decides the timing.",
+            "Friday's Performance Index falls eight points."
+          ],
+          zh: [
+            "导师把玛雅叫去谈话。‘你是很有天赋的学生。’导师说，‘但声音很有力量的学生，也必须理解自己的影响。’",
+            "玛雅问，这是否意味着她应该停止提问。导师回答，智慧也包括掌握时机。玛雅追问：谁来决定那个时机？",
+            "周五的表现指数里，她掉了八分。"
+          ]
+        },
+        choices: [
+          { label: { en: "Feel intimidated and reduce your criticism.", zh: "感到受压，减少公开批评。" }, next: 55 },
+          { label: { en: "Decide the warning confirms your suspicion.", zh: "认定这次警告反而证实了自己的怀疑。" }, next: 53 }
+        ]
+      },
+      53: {
+        kicker: { en: "Section 53", zh: "第 53 节" },
+        title: { en: "The Hallway Question", zh: "走廊上的问题" },
+        text: {
+          en: [
+            "A small crowd gathers near the courtyard after class when Maya asks aloud why students under Formal Review are erased from the directory before families announce anything themselves.",
+            "A teacher interrupts and disperses the group.",
+            "Later, Headmaster Vey summons Maya. 'You are creating anxiety,' he says. Maya replies, 'No. I am naming what already exists.'"
+          ],
+          zh: [
+            "下课后，玛雅在庭院旁当众问：为什么进入正式审查的学生，会在家长发布任何消息前就先从目录里被抹去？一个小圈子迅速围了过来。",
+            "老师打断了她，并遣散了人群。",
+            "后来，维伊校长把玛雅叫去。他说：‘你正在制造焦虑。’玛雅回答：‘不。我只是给已经存在的东西取了名字。’"
+          ]
+        },
+        choices: [
+          { label: { en: "Continue the confrontation with Vey.", zh: "继续和维伊校长正面对峙。" }, next: 57 },
+          { label: { en: "Leave the office and redirect your energy toward organizing peers.", zh: "离开办公室，把精力转向组织同学。" }, next: 56 }
+        ]
+      },
+      54: {
+        kicker: { en: "Section 54", zh: "第 54 节" },
+        title: { en: "Defending Leo", zh: "为利奥辩护" },
+        text: {
+          en: [
+            "When Dr. Vale penalizes Leo for challenging a physics grade, Maya speaks up immediately. 'His answer was correct. You are punishing the tone of disagreement, not the substance.'",
+            "The class goes silent. Dr. Vale records both students' names.",
+            "Leo whispers afterward, 'You did not have to do that.' Maya replies, 'Yes. I think I did.'"
+          ],
+          zh: [
+            "当维尔博士因为利奥质疑物理评分而扣分时，玛雅立刻开口：‘他的答案是对的。’",
+            "全班安静下来。维尔博士把两个人的名字都记了下来。",
+            "课后，利奥低声说：‘你本来不用这样做。’玛雅回答：‘不，我觉得我必须这样做。’"
+          ]
+        },
+        choices: [
+          { label: { en: "Help Leo fight his coming review.", zh: "帮助利奥对抗即将到来的审查。" }, next: 56 },
+          { label: { en: "Push the matter directly to Headmaster Vey.", zh: "直接把问题推到维伊校长面前。" }, next: 57 }
+        ]
+      },
+      55: {
+        kicker: { en: "Section 55", zh: "第 55 节" },
+        title: { en: "Reduced Fire", zh: "暂时收敛的火" },
+        text: {
+          en: [
+            "Maya tries to compromise. She stops challenging teachers in public, but privately encourages peers not to internalize every cruel label the school assigns them.",
+            "Her own score stabilizes.",
+            "Still, when Leo receives Formal Review, she knows the time for caution is ending."
+          ],
+          zh: [
+            "玛雅试图折中。她不再公开挑战老师，但会私下告诉同学，不要把学校贴在他们身上的残酷标签当成真理。",
+            "她自己的分数稳定下来。",
+            "然而当利奥进入正式审查时，她知道谨慎的阶段快结束了。"
+          ]
+        },
+        choices: [
+          { label: { en: "Help Leo organize an open appeal.", zh: "帮助利奥组织公开申诉。" }, next: 56 },
+          { label: { en: "Ask Vey personally to overturn the decision.", zh: "亲自去找维伊校长，请他推翻决定。" }, next: 57 }
+        ]
+      },
+      56: {
+        kicker: { en: "Section 56", zh: "第 56 节" },
+        title: { en: "The Open Appeal", zh: "公开申诉" },
+        text: {
+          en: [
+            "Maya launches a public campaign to defend Leo. She gathers signatures, writes a carefully argued statement, and asks teachers to submit testimony.",
+            "The appeal does not hide its accusation: Leo is being removed not because he cannot succeed, but because Westbridge dislikes students it cannot smooth into shape.",
+            "Administrators notice immediately."
+          ],
+          zh: [
+            "玛雅发起公开行动为利奥辩护。她收集签名，写下一份论证严密的声明，并请求老师提交支持证词。",
+            "这份申诉没有掩饰自己的指控：利奥被移除，并不是因为他无法成功，而是因为西桥学院不喜欢那些无法被磨成统一形状的人。",
+            "管理层立刻注意到了。"
+          ]
+        },
+        choices: [
+          { label: { en: "Continue despite disciplinary risk.", zh: "即使有纪律风险，也继续推进。" }, next: "E2" },
+          { label: { en: "Combine public appeal with evidence-gathering and join the Back Row.", zh: "把公开申诉与证据收集结合，加入后排同盟。" }, next: 43 }
+        ]
+      },
+      57: {
+        kicker: { en: "Section 57", zh: "第 57 节" },
+        title: { en: "Vey's Philosophy", zh: "维伊的哲学" },
+        text: {
+          en: [
+            "Headmaster Vey listens to Maya's defense of Leo in silence. Then he says, 'You believe kindness means retaining every student. I believe kindness means protecting a culture in which excellence can survive.'",
+            "Maya asks whether that culture may destroy people. Vey replies, 'Some students interpret structure as destruction because they cannot tolerate accountability.'",
+            "Maya feels the full shape of the school's belief now. This is not accidental. This is doctrine."
+          ],
+          zh: [
+            "维伊校长安静听完玛雅为利奥的辩护。随后他说：‘你认为善意意味着留住每一名学生。我认为善意意味着保护一种让卓越得以存活的文化。’",
+            "玛雅问，那种文化是否可能毁掉人。维伊回答：‘有些学生把制度视作伤害，只是因为他们无法承担责任。’",
+            "玛雅终于完整看清了学校的信念。"
+          ]
+        },
+        quote: {
+          en: "A cohort is a living system. If one student weakens the culture, leadership must act.",
+          zh: "一个年级群体是活的系统。如果一名学生削弱了文化，领导层就必须行动。"
+        },
+        note: { en: "Vey reveals the ideology beneath Westbridge's elimination mechanism.", zh: "维伊揭示了西桥学院淘汰机制背后的意识形态。" },
+        choices: [
+          { label: { en: "Reject him openly and accept the consequences.", zh: "公开拒绝他的逻辑，并承担后果。" }, next: "E2" },
+          { label: { en: "Secretly record the conversation as evidence.", zh: "秘密录下这段谈话，作为证据。" }, next: "E9" },
+          { label: { en: "Agree outwardly while deciding to work inside the system.", zh: "表面上赞同，同时决定从内部运作。" }, next: "E8" }
+        ]
+      },
+      E1: {
+        ending: true,
+        kicker: { en: "Ending 1", zh: "结局 1" },
+        title: { en: "The Silent Survivors", zh: "沉默的幸存者" },
+        text: {
+          en: [
+            "Leo obeys. He stops joking in class, avoids eye contact when teachers say something false, and submits reflection forms using phrases Westbridge favors.",
+            "His review is downgraded from Formal Review to Conditional Continuation. Maya remains in good standing. From the outside, it looks like victory.",
+            "Years later, Maya remembers less about success than about silence. Westbridge did not remove them. It removed parts of them instead."
+          ],
+          zh: [
+            "利奥服从了。他不再在课堂上开玩笑，老师说出明显有问题的话时也不再直视对方，反思表里写满西桥学院喜欢的措辞。",
+            "他的正式审查被降级为“附条件续读”。玛雅依旧处于优良状态。从外面看，这像是一场胜利。",
+            "多年后，玛雅记得最清楚的不是成功，而是沉默。西桥学院没有移除他们。它只是移除了他们的一部分。"
+          ]
+        }
+      },
+      E2: {
+        ending: true,
+        kicker: { en: "Ending 2", zh: "结局 2" },
+        title: { en: "The Expelled Truth-Teller", zh: "被开除的真相揭露者" },
+        text: {
+          en: [
+            "Maya refuses to soften the truth. Westbridge labels her academically gifted but increasingly adversarial toward institutional coherence.",
+            "Her Formal Review is brief. She is expelled with a letter praising her potential in a setting better aligned with her evolving disposition.",
+            "She loses opportunities. She loses friends who become afraid to contact her. But she keeps the ability to call cruelty by its real name."
+          ],
+          zh: [
+            "玛雅拒绝把真相说得更柔和。西桥学院给她贴上的标签是：学术天赋突出，但对制度一致性越来越具有对抗性。",
+            "她的正式审查极其短暂。学校用一封礼貌的信将她开除，信中还称赞她“在更符合其发展倾向的环境里会拥有巨大潜力”。",
+            "她失去了一些机会，也失去了一些因为害怕而不敢再联系她的朋友。"
+          ]
+        }
+      },
+      E3: {
+        ending: true,
+        kicker: { en: "Ending 3", zh: "结局 3" },
+        title: { en: "The Gala Scandal", zh: "晚会丑闻" },
+        text: {
+          en: [
+            "During Founders' Gala, Headmaster Vey praises Westbridge beneath warm lights. Then the screen behind him changes.",
+            "Internal documents appear before donors, parents, and press: early removals improve compliance; financial aid dependence is a risk marker; Leo's case was considered before his final review.",
+            "The archive spreads before staff can stop it. Westbridge survives, but Headmaster Vey resigns months later, and the Performance Index is suspended. Maya and Nina are expelled before reform arrives, yet students remember who broke the polished story open."
+          ],
+          zh: [
+            "校晚会上，维伊校长站在温暖灯光下赞美西桥学院。就在这时，他身后的大屏幕变了。",
+            "内部文件出现在捐助者、家长和媒体面前：早期移除可以提升服从度；经济资助依赖是一项风险指标；利奥在最终审查前就已经被考虑移除。",
+            "在工作人员阻止之前，档案已经传开。西桥学院存活下来，但维伊校长几个月后辞职，表现指数也被暂停。改革到来之前，玛雅和妮娜已被开除；可学生们记住了是谁最先撕开那层光鲜的外衣。"
+          ]
+        }
+      },
+      E4: {
+        ending: true,
+        kicker: { en: "Ending 4", zh: "结局 4" },
+        title: { en: "Betrayal and Promotion", zh: "背叛与晋升" },
+        text: {
+          en: [
+            "Maya chooses safety. She says nothing while Leo is removed. She accepts Westbridge's praise and rises into student leadership.",
+            "Her score improves. Her future appears secure. The school calls her balanced, mature, trusted.",
+            "Years later, when asked what Westbridge taught her, she answers, 'Responsibility.' It sounds excellent in print. It tastes like ash."
+          ],
+          zh: [
+            "玛雅选择了安全。利奥被移除时，她什么也没说。她接受西桥学院的赞美，并一步步进入学生领导层。",
+            "她的分数越来越高，未来看上去稳固无比。学校称她平衡、成熟、值得信任。",
+            "多年后，有人问她西桥学院教会了她什么。她回答：‘责任。’这句话印在纸上非常漂亮。咽下去却像灰。"
+          ]
+        }
+      },
+      E5: {
+        ending: true,
+        kicker: { en: "Ending 5", zh: "结局 5" },
+        title: { en: "The Underground Network", zh: "地下网络" },
+        text: {
+          en: [
+            "The Back Row avoids spectacle and builds a hidden archive over months: review letters, score shifts, testimony, contradictions, timelines.",
+            "Westbridge continues operating, but it is no longer invisible. Students under pressure receive quiet guidance on saving records and demanding written explanations.",
+            "Years later, a journalist investigating elite discipline systems receives a single encrypted archive. The resulting story proves Westbridge's cruelty was organized, not accidental."
+          ],
+          zh: [
+            "后排同盟避免制造轰动，而是在几个月里秘密建立档案：审查信、分数波动、证词、矛盾点、时间线。",
+            "西桥学院仍在运作，但它不再完全隐形。处于压力中的学生会悄悄收到建议：保存记录，要求书面解释。",
+            "多年后，一名调查学校纪律制度的记者收到了一份加密档案。最终报道证明，西桥学院的残酷并非偶然，而是有组织的。"
+          ]
+        }
+      },
+      E6: {
+        ending: true,
+        kicker: { en: "Ending 6", zh: "结局 6" },
+        title: { en: "Leaving Before They Rewrite Him", zh: "在他们改写他之前离开" },
+        text: {
+          en: [
+            "Maya helps Leo withdraw before Formal Review can stamp him with Westbridge's preferred narrative.",
+            "The school sends a gracious letter thanking his family for collaborative transition planning. Leo crumples it without reading past the first sentence.",
+            "Maya stays, but she becomes a witness. By graduation, she has filled six notebooks with the names of students Westbridge tried to reduce to administrative phrases."
+          ],
+          zh: [
+            "玛雅帮助利奥在正式审查给他盖上西桥版本的叙事之前，主动离开。",
+            "学校寄来一封优雅的信，感谢他的家庭“配合转向规划”。利奥读完第一句就把它揉成一团。",
+            "玛雅留下了，但她成了见证者。毕业时，她已经写满六本笔记，记录那些曾被西桥学院试图压缩成行政措辞的学生名字。"
+          ]
+        }
+      },
+      E7: {
+        ending: true,
+        kicker: { en: "Ending 7", zh: "结局 7" },
+        title: { en: "The False Victory", zh: "虚假的胜利" },
+        text: {
+          en: [
+            "The Back Row leaks fragments too soon. Without complete documentation, Westbridge claims the screenshots are distorted and the accusations malicious.",
+            "Nina receives Formal Review. Leo is removed. Maya is warned that reckless association can have consequences.",
+            "A few families quietly withdraw applications, but publicly the school claims victory over slander. The system becomes harsher because it now knows it can survive exposure."
+          ],
+          zh: [
+            "后排同盟太早泄露了零散材料。由于缺乏完整文件链，西桥学院宣称截图遭到断章取义，所有指控都出于恶意。",
+            "妮娜进入正式审查，利奥被移除，玛雅则被警告：鲁莽结盟是会有后果的。",
+            "少数家庭悄悄撤回申请，但公开层面，学校宣称自己战胜了诽谤。制度变得更严酷，因为它现在知道，曝光未必能伤到它。"
+          ]
+        }
+      },
+      E8: {
+        ending: true,
+        kicker: { en: "Ending 8", zh: "结局 8" },
+        title: { en: "The System Architect", zh: "体制设计者" },
+        text: {
+          en: [
+            "Maya accepts Vey's mentorship, telling herself that change from within is more useful than righteous exclusion.",
+            "She pushes for small reforms, learns administrative language, and later advises elite academies on performance cultures using gentler terms: adaptive standards, cohort health, readiness alignment.",
+            "Sometimes she remembers Leo's review notice and Erin's shaking hands. She does not ask whether she has become the most polished version of what once horrified her."
+          ],
+          zh: [
+            "玛雅接受了维伊的指导，并告诉自己：从内部改变制度，总比在愤怒中被排除更有用。",
+            "她推动一些小改革，学会行政语言，后来还为学校提供“绩效文化”咨询，使用更柔和的术语：适应性标准、群体健康、准备度契合。",
+            "有时她会想起利奥的审查通知，想起艾琳颤抖的双手。她没有问自己，是否已经变成了当初最令她恐惧的那种事物的精致版本。"
+          ]
+        }
+      },
+      E9: {
+        ending: true,
+        kicker: { en: "Ending 9", zh: "结局 9" },
+        title: { en: "Collapse from Within", zh: "从内部崩塌" },
+        text: {
+          en: [
+            "Maya records Vey's philosophy in his own voice. Combined with documents, testimony, and legal coordination, the evidence becomes overwhelming.",
+            "Board members distance themselves from him. Teachers testify anonymously. Families of removed students produce letters that mirror the internal language almost word for word.",
+            "Westbridge suspends the Performance Index, formally ends elimination-based continuation review, and watches Vey resign. By winter, the marble motto above the gate is gone."
+          ],
+          zh: [
+            "玛雅获取了维伊理念的证据。再加上文件、证词与法律协调，证据终于变得无法忽视。",
+            "组织成员开始与他切割，老师匿名作证，被移除学生的家庭拿出那些内部措辞的信件。",
+            "西桥学院暂停表现指数，正式终止以淘汰为基础的续读审查，维伊辞职。入冬时，大门上的大理石校训已经被拆掉。"
+          ]
+        }
+      },
+      E10: {
+        ending: true,
+        kicker: { en: "Ending 10", zh: "结局 10" },
+        title: { en: "The Unwritten Student", zh: "被抹去的学生" },
+        text: {
+          en: [
+            "Maya returns to the records room alone, determined to secure one final folder that will prove everything beyond doubt.",
+            "The folder is there. So is the administrator who has been watching her. Her tablet access is suspended before she returns to class. Her possessions are boxed by evening.",
+            "No scandal follows. No confrontation becomes public. Westbridge does not need to defeat her argument. It only needs to remove the person making it."
+          ],
+          zh: [
+            "玛雅独自返回档案室，决心拿到最后一份足以彻底证明一切的文件。",
+            "文件在那里。一直盯着她的管理员也在那里。她还没回到教室，平板权限就被暂停；傍晚前，她的个人物品已经被装进纸箱。",
+            "没有丑闻爆发，没有对抗进入公众视野。西桥学院不需要驳倒她的论点。它只需要移除提出论点的人。"
+          ]
+        }
+      }
+    };
+
+    const STORAGE_KEY = "westbridgeBranchingGame_v2";
+    const LEGACY_STORAGE_KEY = "westbridgeBranchingGame_v1";
+    const LEADERBOARD_KEY = "westbridgeEndingLeaderboard_v1";
+    const LEGACY_ROUTE_MAP = {
+      Unchosen: ROUTES.NONE,
+      Survive: ROUTES.SURVIVE,
+      Investigate: ROUTES.INVESTIGATE,
+      Resist: ROUTES.RESIST
+    };
+
+    const SCENE_PALETTES = [
+      { skyTop: "#172554", skyBottom: "#020617", horizon: "#111827", building: "#1e293b", roof: "#334155", path: "#475569", glow: "#f59e0b", accent: "#38bdf8" },
+      { skyTop: "#312e81", skyBottom: "#111827", horizon: "#1f2937", building: "#273449", roof: "#4338ca", path: "#4b5563", glow: "#a78bfa", accent: "#fbbf24" },
+      { skyTop: "#0f3f46", skyBottom: "#03131a", horizon: "#12343b", building: "#18343f", roof: "#0f766e", path: "#475569", glow: "#2dd4bf", accent: "#f97316" },
+      { skyTop: "#3b1625", skyBottom: "#120711", horizon: "#30111d", building: "#3f2633", roof: "#9f1239", path: "#5b4b55", glow: "#fb7185", accent: "#fde68a" },
+      { skyTop: "#1f2937", skyBottom: "#020617", horizon: "#0f172a", building: "#263241", roof: "#64748b", path: "#374151", glow: "#e2e8f0", accent: "#f59e0b" },
+      { skyTop: "#422006", skyBottom: "#111827", horizon: "#292524", building: "#3b3029", roof: "#92400e", path: "#57534e", glow: "#f97316", accent: "#22c55e" }
+    ];
+
+    const SCENE_THEME_BY_NODE = {
+      idle: "gate",
+      1: "gate",
+      2: "atrium",
+      3: "cameras",
+      4: "motto",
+      5: "students",
+      6: "cameras",
+      7: "scholarship",
+      8: "auditorium",
+      9: "cafeteria",
+      10: "handbook",
+      11: "schedule",
+      12: "tablet",
+      13: "missing",
+      14: "scholarship",
+      15: "index",
+      16: "index",
+      17: "question",
+      18: "students",
+      19: "privilege",
+      20: "handbook",
+      21: "cafeteria",
+      22: "review",
+      23: "missing",
+      24: "procedure",
+      25: "question",
+      26: "locker",
+      27: "missing",
+      28: "classroom",
+      29: "handbook",
+      30: "locker",
+      31: "index",
+      32: "hallway",
+      33: "trophy",
+      34: "hallway",
+      35: "shadow",
+      36: "motto",
+      40: "notebook",
+      41: "pattern",
+      42: "network",
+      43: "classroom",
+      44: "folder",
+      45: "archive",
+      46: "file",
+      47: "photo",
+      48: "memory",
+      49: "exposure",
+      50: "microphone",
+      51: "classroom",
+      52: "office",
+      53: "hallway",
+      54: "hallway",
+      55: "shadow",
+      56: "appeal",
+      57: "motto",
+      E1: "silent",
+      E2: "expelled",
+      E3: "gala",
+      E4: "promotion",
+      E5: "network",
+      E6: "leaving",
+      E7: "false-victory",
+      E8: "blueprint",
+      E9: "collapse",
+      E10: "unwritten"
+    };
+
+    const SOUND_THEME_SETTINGS = {
+      gate: { base: 90, harmony: 1.5, shimmer: 2.02, filter: 780, volume: 0.048 },
+      atrium: { base: 110, harmony: 1.25, shimmer: 2, filter: 960, volume: 0.042 },
+      cameras: { base: 66, harmony: 1.06, shimmer: 2.8, filter: 520, volume: 0.052 },
+      motto: { base: 82, harmony: 1.33, shimmer: 2.5, filter: 680, volume: 0.046 },
+      students: { base: 104, harmony: 1.5, shimmer: 2.25, filter: 900, volume: 0.04 },
+      scholarship: { base: 76, harmony: 1.2, shimmer: 2.18, filter: 640, volume: 0.046 },
+      auditorium: { base: 58, harmony: 1.5, shimmer: 3, filter: 560, volume: 0.052 },
+      cafeteria: { base: 126, harmony: 1.25, shimmer: 2, filter: 1120, volume: 0.038 },
+      handbook: { base: 72, harmony: 1.125, shimmer: 2.66, filter: 600, volume: 0.046 },
+      schedule: { base: 84, harmony: 1.2, shimmer: 2.4, filter: 720, volume: 0.044 },
+      tablet: { base: 92, harmony: 1.08, shimmer: 3.2, filter: 840, volume: 0.043 },
+      missing: { base: 54, harmony: 1.41, shimmer: 2.72, filter: 430, volume: 0.056 },
+      index: { base: 70, harmony: 1.17, shimmer: 2.35, filter: 660, volume: 0.048 },
+      question: { base: 88, harmony: 1.06, shimmer: 2.9, filter: 740, volume: 0.05 },
+      privilege: { base: 118, harmony: 1.33, shimmer: 2.12, filter: 1040, volume: 0.04 },
+      review: { base: 64, harmony: 1.12, shimmer: 2.5, filter: 560, volume: 0.049 },
+      procedure: { base: 74, harmony: 1.1, shimmer: 2.6, filter: 620, volume: 0.047 },
+      locker: { base: 60, harmony: 1.5, shimmer: 2.75, filter: 500, volume: 0.054 },
+      hallway: { base: 68, harmony: 1.34, shimmer: 2.46, filter: 540, volume: 0.05 },
+      shadow: { base: 50, harmony: 1.2, shimmer: 3.05, filter: 420, volume: 0.056 },
+      notebook: { base: 96, harmony: 1.25, shimmer: 2.4, filter: 820, volume: 0.044 },
+      pattern: { base: 86, harmony: 1.166, shimmer: 2.65, filter: 760, volume: 0.046 },
+      network: { base: 102, harmony: 1.33, shimmer: 2.2, filter: 980, volume: 0.043 },
+      folder: { base: 78, harmony: 1.2, shimmer: 2.55, filter: 640, volume: 0.048 },
+      archive: { base: 62, harmony: 1.25, shimmer: 2.7, filter: 500, volume: 0.052 },
+      file: { base: 72, harmony: 1.16, shimmer: 2.5, filter: 650, volume: 0.048 },
+      photo: { base: 94, harmony: 1.5, shimmer: 2.25, filter: 860, volume: 0.043 },
+      memory: { base: 58, harmony: 1.42, shimmer: 2.8, filter: 480, volume: 0.052 },
+      exposure: { base: 112, harmony: 1.18, shimmer: 2.95, filter: 980, volume: 0.052 },
+      microphone: { base: 120, harmony: 1.25, shimmer: 3.1, filter: 1040, volume: 0.052 },
+      classroom: { base: 80, harmony: 1.333, shimmer: 2.25, filter: 700, volume: 0.044 },
+      office: { base: 56, harmony: 1.2, shimmer: 2.9, filter: 470, volume: 0.052 },
+      appeal: { base: 114, harmony: 1.25, shimmer: 3, filter: 980, volume: 0.052 },
+      trophy: { base: 130, harmony: 1.25, shimmer: 2, filter: 1180, volume: 0.04 },
+      silent: { base: 48, harmony: 1.5, shimmer: 2.5, filter: 380, volume: 0.05 },
+      expelled: { base: 52, harmony: 1.2, shimmer: 2.88, filter: 430, volume: 0.056 },
+      gala: { base: 132, harmony: 1.25, shimmer: 2, filter: 1220, volume: 0.046 },
+      promotion: { base: 118, harmony: 1.33, shimmer: 2.5, filter: 940, volume: 0.044 },
+      leaving: { base: 62, harmony: 1.5, shimmer: 2.66, filter: 520, volume: 0.052 },
+      "false-victory": { base: 94, harmony: 1.06, shimmer: 3.05, filter: 720, volume: 0.052 },
+      blueprint: { base: 82, harmony: 1.125, shimmer: 2.85, filter: 760, volume: 0.048 },
+      collapse: { base: 46, harmony: 1.08, shimmer: 3.2, filter: 390, volume: 0.058 },
+      unwritten: { base: 44, harmony: 1.25, shimmer: 2.4, filter: 360, volume: 0.052 }
+    };
+
+    const SOUND_TRACK_BY_THEME = {
+      default: "westbridge_sound_gate.wav",
+      gate: "westbridge_sound_gate.wav",
+      atrium: "westbridge_sound_gate.wav",
+      motto: "westbridge_sound_gate.wav",
+      students: "westbridge_sound_gate.wav",
+      scholarship: "westbridge_sound_documents.wav",
+      cameras: "westbridge_sound_surveillance.wav",
+      missing: "westbridge_sound_surveillance.wav",
+      shadow: "westbridge_sound_surveillance.wav",
+      review: "westbridge_sound_surveillance.wav",
+      office: "westbridge_sound_surveillance.wav",
+      expelled: "westbridge_sound_surveillance.wav",
+      collapse: "westbridge_sound_surveillance.wav",
+      cafeteria: "westbridge_sound_cafeteria.wav",
+      auditorium: "westbridge_sound_auditorium.wav",
+      microphone: "westbridge_sound_auditorium.wav",
+      gala: "westbridge_sound_auditorium.wav",
+      handbook: "westbridge_sound_documents.wav",
+      schedule: "westbridge_sound_documents.wav",
+      tablet: "westbridge_sound_documents.wav",
+      index: "westbridge_sound_documents.wav",
+      procedure: "westbridge_sound_documents.wav",
+      folder: "westbridge_sound_documents.wav",
+      archive: "westbridge_sound_documents.wav",
+      file: "westbridge_sound_documents.wav",
+      photo: "westbridge_sound_documents.wav",
+      memory: "westbridge_sound_documents.wav",
+      locker: "westbridge_sound_hallway.wav",
+      hallway: "westbridge_sound_hallway.wav",
+      leaving: "westbridge_sound_hallway.wav",
+      question: "westbridge_sound_hallway.wav",
+      appeal: "westbridge_sound_hallway.wav",
+      exposure: "westbridge_sound_network.wav",
+      notebook: "westbridge_sound_network.wav",
+      pattern: "westbridge_sound_network.wav",
+      network: "westbridge_sound_network.wav",
+      classroom: "westbridge_sound_hallway.wav",
+      privilege: "westbridge_sound_gate.wav",
+      trophy: "westbridge_sound_gate.wav",
+      promotion: "westbridge_sound_ending.wav",
+      silent: "westbridge_sound_ending.wav",
+      "false-victory": "westbridge_sound_ending.wav",
+      blueprint: "westbridge_sound_ending.wav",
+      unwritten: "westbridge_sound_ending.wav"
+    };
+
+    const SOUND_TRACK_LABELS = {
+      westbridge_sound_gate: { en: "Campus Gate", zh: "校园门口" },
+      westbridge_sound_surveillance: { en: "Surveillance Pulse", zh: "监控脉冲" },
+      westbridge_sound_cafeteria: { en: "Cafeteria Static", zh: "食堂杂音" },
+      westbridge_sound_auditorium: { en: "Auditorium Pressure", zh: "礼堂压力" },
+      westbridge_sound_documents: { en: "Paper Trail", zh: "文件线索" },
+      westbridge_sound_hallway: { en: "Hallway Risk", zh: "走廊风险" },
+      westbridge_sound_network: { en: "Underground Network", zh: "地下网络" },
+      westbridge_sound_ending: { en: "Ending Reckoning", zh: "结局清算" }
+    };
+
+    const SCENE_LABELS = {
+      gate: { en: "Campus gate", zh: "校门" },
+      atrium: { en: "Perfect atrium", zh: "完美大厅" },
+      cameras: { en: "Surveillance", zh: "监控" },
+      motto: { en: "School motto", zh: "校训" },
+      students: { en: "Student pressure", zh: "学生压力" },
+      scholarship: { en: "Scholarship pressure", zh: "奖学金压力" },
+      auditorium: { en: "Auditorium", zh: "礼堂" },
+      cafeteria: { en: "Cafeteria", zh: "食堂" },
+      handbook: { en: "Handbook language", zh: "手册措辞" },
+      schedule: { en: "Schedule", zh: "日程" },
+      tablet: { en: "Tablet record", zh: "平板记录" },
+      missing: { en: "Vanishing student", zh: "消失的学生" },
+      index: { en: "Performance index", zh: "表现指数" },
+      question: { en: "Public question", zh: "公开提问" },
+      privilege: { en: "Privilege", zh: "特权" },
+      review: { en: "Formal review", zh: "正式审查" },
+      procedure: { en: "Procedure", zh: "流程" },
+      locker: { en: "Empty locker", zh: "空储物柜" },
+      hallway: { en: "Hallway", zh: "走廊" },
+      shadow: { en: "Forced caution", zh: "被迫谨慎" },
+      notebook: { en: "Notebook", zh: "笔记本" },
+      pattern: { en: "Pattern", zh: "模式" },
+      network: { en: "Network", zh: "网络" },
+      folder: { en: "Folder", zh: "文件夹" },
+      archive: { en: "Archive", zh: "档案" },
+      file: { en: "Student file", zh: "学生档案" },
+      photo: { en: "Photo proof", zh: "照片证据" },
+      memory: { en: "Memory", zh: "记忆" },
+      exposure: { en: "Exposure plan", zh: "曝光计划" },
+      microphone: { en: "Speaking out", zh: "公开发声" },
+      classroom: { en: "Classroom", zh: "教室" },
+      office: { en: "Office meeting", zh: "办公室谈话" },
+      appeal: { en: "Open appeal", zh: "公开申诉" },
+      trophy: { en: "Trophy case", zh: "奖杯柜" },
+      silent: { en: "Silent ending", zh: "沉默结局" },
+      expelled: { en: "Expulsion", zh: "开除" },
+      gala: { en: "Gala", zh: "晚会" },
+      promotion: { en: "Promotion", zh: "晋升" },
+      leaving: { en: "Leaving", zh: "离开" },
+      "false-victory": { en: "False victory", zh: "虚假胜利" },
+      blueprint: { en: "System blueprint", zh: "体制蓝图" },
+      collapse: { en: "Collapse", zh: "崩塌" },
+      unwritten: { en: "Unwritten", zh: "被抹去" }
+    };
+
+    const sceneCache = new Map();
+    const soundState = {
+      context: null,
+      masterGain: null,
+      drone: null,
+      harmony: null,
+      shimmer: null,
+      noiseGain: null,
+      filter: null,
+      audioElement: null,
+      audioTrack: "westbridge_sound_gate.wav",
+      audioFadeTimer: null,
+      switchingTrack: false,
+      theme: "gate",
+      supported: true
+    };
+
+    function hashSceneKey(key) {
+      let hash = 2166136261;
+      for (let index = 0; index < key.length; index += 1) {
+        hash ^= key.charCodeAt(index);
+        hash = Math.imul(hash, 16777619);
+      }
+      return hash >>> 0;
+    }
+
+    function sceneNumber(hash, min, max, shift = 0) {
+      return min + ((hash >>> shift) % (max - min + 1));
+    }
+
+    function rgbaFromHex(hex, alpha) {
+      const value = hex.replace("#", "");
+      const red = parseInt(value.slice(0, 2), 16);
+      const green = parseInt(value.slice(2, 4), 16);
+      const blue = parseInt(value.slice(4, 6), 16);
+      return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+    }
+
+    function getSceneTheme(sceneKey) {
+      return SCENE_THEME_BY_NODE[String(sceneKey)] || "gate";
+    }
+
+    function buildSceneMotif(theme, hash, palette) {
+      const accentSoft = rgbaFromHex(palette.accent, 0.28);
+      const glowSoft = rgbaFromHex(palette.glow, 0.24);
+      const panel = rgbaFromHex(palette.building, 0.76);
+      const paper = "rgba(226, 232, 240, 0.72)";
+      const ink = "rgba(15, 23, 42, 0.76)";
+
+      if (theme === "gate") {
+        return `
+          <g opacity="0.72">
+            <rect x="565" y="292" width="470" height="88" rx="14" fill="${paper}"/>
+            <text x="800" y="345" text-anchor="middle" font-family="Georgia, serif" font-size="34" letter-spacing="3" fill="${ink}">EXCELLENCE IS MERCY</text>
+            <rect x="500" y="360" width="70" height="310" rx="12" fill="${panel}"/>
+            <rect x="1030" y="360" width="70" height="310" rx="12" fill="${panel}"/>
+            <path d="M520 360 C640 230 960 230 1080 360" fill="none" stroke="${paper}" stroke-width="34" opacity="0.72"/>
+          </g>
+        `;
+      }
+
+      if (theme === "atrium" || theme === "privilege") {
+        return `
+          <g opacity="0.6">
+            <rect x="210" y="315" width="330" height="250" rx="28" fill="${panel}"/>
+            <rect x="1065" y="300" width="320" height="265" rx="28" fill="${panel}"/>
+            <rect x="258" y="360" width="90" height="120" rx="12" fill="${accentSoft}"/>
+            <rect x="372" y="360" width="90" height="120" rx="12" fill="${glowSoft}"/>
+            <path d="M1195 345 L1234 460 L1152 460 Z" fill="${palette.accent}" opacity="0.42"/>
+            <rect x="1146" y="470" width="96" height="24" rx="8" fill="${paper}"/>
+            <circle cx="800" cy="300" r="70" fill="${glowSoft}"/>
+          </g>
+        `;
+      }
+
+      if (theme === "cameras") {
+        const cameraOne = sceneNumber(hash, 190, 430, 2);
+        const cameraTwo = sceneNumber(hash, 1040, 1320, 7);
+        return `
+          <g opacity="0.66">
+            <rect x="${cameraOne}" y="242" width="94" height="48" rx="10" fill="${paper}"/>
+            <circle cx="${cameraOne + 72}" cy="266" r="16" fill="${ink}"/>
+            <path d="M${cameraOne + 72} 282 L${cameraOne - 135} 675 L${cameraOne + 220} 650 Z" fill="${palette.accent}" opacity="0.15"/>
+            <rect x="${cameraTwo}" y="310" width="94" height="48" rx="10" fill="${paper}"/>
+            <circle cx="${cameraTwo + 22}" cy="334" r="16" fill="${ink}"/>
+            <path d="M${cameraTwo + 22} 350 L${cameraTwo - 155} 720 L${cameraTwo + 185} 720 Z" fill="${palette.glow}" opacity="0.15"/>
+            <circle cx="800" cy="512" r="170" fill="none" stroke="${paper}" stroke-width="2" stroke-dasharray="12 18" opacity="0.35"/>
+          </g>
+        `;
+      }
+
+      if (theme === "motto" || theme === "false-victory") {
+        return `
+          <g opacity="0.68">
+            <rect x="430" y="290" width="740" height="260" rx="22" fill="${paper}"/>
+            <path d="M470 350 H1130 M470 420 H1040 M470 490 H1100" stroke="${ink}" stroke-width="16" stroke-linecap="round" opacity="0.48"/>
+            <text x="800" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="52" fill="${ink}" opacity="0.74">EXCELLENCE</text>
+            <text x="800" y="468" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="${ink}" opacity="0.6">IS MERCY</text>
+          </g>
+        `;
+      }
+
+      if (theme === "students" || theme === "scholarship" || theme === "missing" || theme === "shadow") {
+        const fade = theme === "missing" || theme === "shadow" ? "0.28" : "0.56";
+        return `
+          <g opacity="${fade}">
+            <circle cx="650" cy="466" r="44" fill="${paper}"/>
+            <path d="M575 690 C590 590 710 590 725 690 Z" fill="${paper}"/>
+            <circle cx="880" cy="452" r="40" fill="${accentSoft}"/>
+            <path d="M814 690 C830 600 930 600 950 690 Z" fill="${accentSoft}"/>
+            <rect x="972" y="382" width="210" height="275" rx="18" fill="${paper}" opacity="${theme === "scholarship" ? "0.85" : "0.34"}"/>
+            <path d="M1010 448 H1140 M1010 502 H1118 M1010 556 H1152" stroke="${ink}" stroke-width="12" stroke-linecap="round" opacity="0.5"/>
+          </g>
+        `;
+      }
+
+      if (theme === "auditorium" || theme === "microphone" || theme === "gala") {
+        return `
+          <g opacity="0.62">
+            <path d="M300 245 C430 355 430 650 300 760 V245 Z" fill="${palette.accent}" opacity="0.38"/>
+            <path d="M1300 245 C1170 355 1170 650 1300 760 V245 Z" fill="${palette.accent}" opacity="0.38"/>
+            <rect x="610" y="470" width="380" height="120" rx="18" fill="${panel}"/>
+            <rect x="735" y="405" width="130" height="78" rx="16" fill="${paper}"/>
+            <path d="M790 405 V335 M760 335 H820" stroke="${paper}" stroke-width="18" stroke-linecap="round"/>
+            <circle cx="1160" cy="210" r="${theme === "gala" ? "72" : "36"}" fill="${glowSoft}"/>
+          </g>
+        `;
+      }
+
+      if (theme === "cafeteria") {
+        return `
+          <g opacity="0.6">
+            <rect x="225" y="610" width="360" height="58" rx="20" fill="${panel}"/>
+            <rect x="1015" y="600" width="360" height="58" rx="20" fill="${panel}"/>
+            <rect x="318" y="668" width="24" height="128" rx="10" fill="${paper}" opacity="0.42"/>
+            <rect x="470" y="668" width="24" height="128" rx="10" fill="${paper}" opacity="0.42"/>
+            <rect x="1110" y="658" width="24" height="128" rx="10" fill="${paper}" opacity="0.42"/>
+            <rect x="1262" y="658" width="24" height="128" rx="10" fill="${paper}" opacity="0.42"/>
+            <path d="M780 355 L830 500 H730 Z" fill="${palette.accent}" opacity="0.4"/>
+            <circle cx="780" cy="324" r="34" fill="${paper}" opacity="0.44"/>
+          </g>
+        `;
+      }
+
+      if (theme === "handbook" || theme === "schedule" || theme === "procedure" || theme === "review" || theme === "tablet" || theme === "index") {
+        const isIndex = theme === "index" || theme === "tablet";
+        return `
+          <g opacity="0.66">
+            <rect x="430" y="330" width="330" height="360" rx="22" fill="${paper}"/>
+            <rect x="790" y="330" width="330" height="360" rx="22" fill="${paper}" opacity="0.82"/>
+            <path d="M490 420 H690 M490 482 H705 M490 544 H650 M850 420 H1055 M850 482 H1020 M850 544 H1065" stroke="${ink}" stroke-width="14" stroke-linecap="round" opacity="0.45"/>
+            ${isIndex ? `<path d="M850 630 L910 570 L970 600 L1060 480" fill="none" stroke="${palette.accent}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.58"/>` : `<rect x="850" y="600" width="210" height="42" rx="12" fill="${accentSoft}"/>`}
+          </g>
+        `;
+      }
+
+      if (theme === "locker" || theme === "hallway" || theme === "expelled" || theme === "leaving") {
+        const emptyX = sceneNumber(hash, 650, 900, 3);
+        return `
+          <g opacity="0.62">
+            ${Array.from({ length: 7 }, (_, index) => {
+              const x = 320 + index * 138;
+              const open = Math.abs(x - emptyX) < 75;
+              return `<rect x="${x}" y="318" width="110" height="405" rx="12" fill="${open ? "#020617" : panel}" opacity="${open ? "0.52" : "0.8"}"/><path d="M${x + 24} 390 H${x + 86} M${x + 24} 460 H${x + 86}" stroke="${paper}" stroke-width="8" stroke-linecap="round" opacity="0.28"/>`;
+            }).join("")}
+            <path d="M${emptyX} 724 C${emptyX - 95} 820 ${emptyX - 165} 900 ${emptyX - 220} 1000" stroke="${palette.accent}" stroke-width="22" stroke-linecap="round" opacity="0.28"/>
+          </g>
+        `;
+      }
+
+      if (theme === "notebook" || theme === "pattern" || theme === "network") {
+        return `
+          <g opacity="0.66">
+            <rect x="455" y="310" width="500" height="410" rx="26" fill="${paper}"/>
+            <path d="M548 310 V720" stroke="${ink}" stroke-width="10" opacity="0.24"/>
+            <path d="M625 420 H860 M625 486 H800 M625 552 H885" stroke="${ink}" stroke-width="13" stroke-linecap="round" opacity="0.42"/>
+            <circle cx="1035" cy="420" r="34" fill="${palette.accent}" opacity="0.52"/>
+            <circle cx="1165" cy="540" r="34" fill="${palette.glow}" opacity="0.5"/>
+            <circle cx="1010" cy="650" r="34" fill="${paper}" opacity="0.58"/>
+            <path d="M1060 438 L1140 518 M1140 552 L1038 632 M1030 454 L1015 616" stroke="${paper}" stroke-width="9" stroke-linecap="round" opacity="0.48"/>
+          </g>
+        `;
+      }
+
+      if (theme === "folder" || theme === "archive" || theme === "file" || theme === "photo" || theme === "memory" || theme === "unwritten") {
+        return `
+          <g opacity="0.65">
+            <path d="M430 390 H660 L710 442 H1165 V710 H430 Z" fill="${palette.accent}" opacity="0.42"/>
+            <rect x="500" y="470" width="250" height="170" rx="16" fill="${paper}" opacity="${theme === "unwritten" ? "0.22" : "0.72"}"/>
+            <rect x="810" y="450" width="250" height="170" rx="16" fill="${paper}" opacity="${theme === "memory" ? "0.32" : "0.72"}"/>
+            <path d="M535 550 H710 M845 530 H1025 M845 585 H990" stroke="${ink}" stroke-width="12" stroke-linecap="round" opacity="0.38"/>
+            ${theme === "photo" ? `<rect x="850" y="480" width="170" height="96" rx="10" fill="${accentSoft}"/><circle cx="885" cy="512" r="16" fill="${paper}" opacity="0.52"/>` : ""}
+          </g>
+        `;
+      }
+
+      if (theme === "question" || theme === "appeal" || theme === "exposure") {
+        return `
+          <g opacity="0.62">
+            <circle cx="800" cy="485" r="175" fill="none" stroke="${paper}" stroke-width="18" stroke-dasharray="24 24" opacity="0.42"/>
+            <text x="800" y="540" text-anchor="middle" font-family="Georgia, serif" font-size="${theme === "question" ? "220" : "96"}" fill="${paper}" opacity="0.6">${theme === "question" ? "?" : "APPEAL"}</text>
+            <path d="M430 685 C580 590 1020 590 1170 685" fill="none" stroke="${palette.accent}" stroke-width="18" stroke-linecap="round" opacity="0.42"/>
+          </g>
+        `;
+      }
+
+      if (theme === "trophy" || theme === "promotion" || theme === "blueprint") {
+        return `
+          <g opacity="0.62">
+            <path d="M705 360 H895 V460 C895 560 705 560 705 460 Z" fill="${palette.accent}" opacity="0.46"/>
+            <path d="M705 390 H610 C620 500 675 520 725 500 M895 390 H990 C980 500 925 520 875 500" fill="none" stroke="${palette.accent}" stroke-width="22" stroke-linecap="round" opacity="0.38"/>
+            <rect x="738" y="570" width="124" height="110" rx="14" fill="${paper}" opacity="0.6"/>
+            <path d="M420 360 H620 M420 445 H610 M980 360 H1190 M980 445 H1160 M490 700 H1110" stroke="${paper}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${theme === "blueprint" ? "18 18" : "1 24"}" opacity="0.36"/>
+          </g>
+        `;
+      }
+
+      if (theme === "classroom" || theme === "office" || theme === "silent") {
+        return `
+          <g opacity="0.6">
+            <rect x="430" y="300" width="740" height="230" rx="22" fill="${panel}"/>
+            <path d="M500 380 H1090 M500 445 H1010" stroke="${paper}" stroke-width="12" stroke-linecap="round" opacity="0.36"/>
+            <rect x="360" y="640" width="230" height="62" rx="14" fill="${paper}" opacity="0.42"/>
+            <rect x="685" y="660" width="230" height="62" rx="14" fill="${paper}" opacity="0.38"/>
+            <rect x="1010" y="640" width="230" height="62" rx="14" fill="${paper}" opacity="${theme === "silent" ? "0.18" : "0.42"}"/>
+          </g>
+        `;
+      }
+
+      if (theme === "collapse") {
+        return `
+          <g opacity="0.64">
+            <path d="M440 320 H1160 L1110 710 H510 Z" fill="${panel}"/>
+            <path d="M545 350 L700 700 M790 330 L735 710 M1030 350 L880 710" stroke="${paper}" stroke-width="20" stroke-linecap="round" opacity="0.38"/>
+            <path d="M520 720 L660 680 L790 742 L940 690 L1110 730" fill="none" stroke="${palette.accent}" stroke-width="24" stroke-linecap="round" opacity="0.34"/>
+          </g>
+        `;
+      }
+
+      return "";
+    }
+
+    function buildSceneSvg(key) {
+      const hash = hashSceneKey(key);
+      const palette = SCENE_PALETTES[hash % SCENE_PALETTES.length];
+      const theme = key.split(":")[0] || "gate";
+      const sunX = sceneNumber(hash, 170, 1280, 3);
+      const sunY = sceneNumber(hash, 80, 260, 8);
+      const buildingX = sceneNumber(hash, 210, 360, 12);
+      const buildingY = sceneNumber(hash, 345, 430, 16);
+      const buildingW = sceneNumber(hash, 820, 980, 20);
+      const buildingH = sceneNumber(hash, 300, 380, 4);
+      const roofPeak = buildingX + Math.round(buildingW / 2) + sceneNumber(hash, -90, 90, 9);
+      const roofRise = sceneNumber(hash, 105, 170, 14);
+      const columns = sceneNumber(hash, 6, 10, 18);
+      const rows = sceneNumber(hash, 3, 5, 22);
+      const windowW = Math.floor((buildingW - 120) / columns * 0.52);
+      const windowH = sceneNumber(hash, 38, 54, 6);
+      const windowGap = (buildingW - columns * windowW) / (columns + 1);
+      const windows = [];
+
+      for (let row = 0; row < rows; row += 1) {
+        for (let column = 0; column < columns; column += 1) {
+          const x = Math.round(buildingX + windowGap * (column + 1) + windowW * column);
+          const y = Math.round(buildingY + 64 + row * (windowH + 24));
+          const lit = ((hash >>> ((row + column) % 16)) & 1) === 1;
+          windows.push(`<rect x="${x}" y="${y}" width="${windowW}" height="${windowH}" rx="8" fill="${lit ? palette.accent : "#94a3b8"}" opacity="${lit ? "0.35" : "0.14"}"/>`);
+        }
+      }
+
+      const gateW = sceneNumber(hash, 150, 210, 11);
+      const gateX = buildingX + Math.round(buildingW / 2) - Math.round(gateW / 2);
+      const gateY = buildingY + buildingH - 178;
+      const cameraX = sceneNumber(hash, 190, 1320, 13);
+      const cameraY = sceneNumber(hash, 260, 520, 17);
+      const foregroundCut = sceneNumber(hash, 735, 805, 21);
+      const motif = buildSceneMotif(theme, hash, palette);
+
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${palette.skyTop}"/>
+              <stop offset="100%" stop-color="${palette.skyBottom}"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="${palette.glow}" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="${palette.glow}" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1600" height="1000" fill="url(#sky)"/>
+          <circle cx="${sunX}" cy="${sunY}" r="${sceneNumber(hash, 160, 260, 2)}" fill="url(#glow)" opacity="0.7"/>
+          <path d="M0 ${sceneNumber(hash, 500, 590, 5)} C260 ${sceneNumber(hash, 455, 535, 10)} 400 ${sceneNumber(hash, 600, 690, 15)} 690 ${sceneNumber(hash, 520, 610, 19)} C940 ${sceneNumber(hash, 435, 520, 23)} 1170 ${sceneNumber(hash, 585, 680, 7)} 1600 ${sceneNumber(hash, 500, 590, 12)} L1600 1000 L0 1000 Z" fill="${palette.horizon}" opacity="0.76"/>
+          <path d="M0 ${foregroundCut} C300 ${foregroundCut - sceneNumber(hash, 35, 90, 4)} 580 ${foregroundCut + sceneNumber(hash, 18, 64, 12)} 820 ${foregroundCut - sceneNumber(hash, 20, 74, 18)} C1100 ${foregroundCut - sceneNumber(hash, 8, 58, 2)} 1320 ${foregroundCut + sceneNumber(hash, 18, 70, 9)} 1600 ${foregroundCut - sceneNumber(hash, 36, 88, 14)} L1600 1000 L0 1000 Z" fill="#020617" opacity="0.48"/>
+          <polygon points="${buildingX - 75},${buildingY} ${roofPeak},${buildingY - roofRise} ${buildingX + buildingW + 75},${buildingY}" fill="${palette.roof}" opacity="0.86"/>
+          <rect x="${buildingX}" y="${buildingY}" width="${buildingW}" height="${buildingH}" rx="24" fill="${palette.building}" opacity="0.9"/>
+          ${windows.join("")}
+          <rect x="${gateX}" y="${gateY}" width="${gateW}" height="178" rx="28" fill="#020617" opacity="0.62"/>
+          <path d="M${gateX + Math.round(gateW / 2)} ${gateY + 178} C${gateX - 120} 820 ${gateX - 260} 910 ${gateX - 390} 1000 L${gateX + gateW + 390} 1000 C${gateX + gateW + 250} 900 ${gateX + gateW + 126} 820 ${gateX + Math.round(gateW / 2)} ${gateY + 178} Z" fill="${palette.path}" opacity="0.6"/>
+          <g opacity="0.4">
+            <circle cx="${cameraX}" cy="${cameraY}" r="13" fill="${palette.accent}"/>
+            <path d="M${cameraX} ${cameraY} L${cameraX + sceneNumber(hash, -190, 190, 6)} ${cameraY + sceneNumber(hash, 120, 210, 10)} L${cameraX + sceneNumber(hash, -90, 230, 14)} ${cameraY + sceneNumber(hash, 120, 230, 18)} Z" fill="${palette.accent}" opacity="0.12"/>
+          </g>
+          ${motif}
+          <g opacity="0.14" stroke="#ffffff" stroke-width="2">
+            <path d="M160 120 L1480 880"/>
+            <path d="M${sceneNumber(hash, 80, 360, 2)} 920 L${sceneNumber(hash, 1180, 1510, 8)} 220"/>
+            <path d="M60 ${sceneNumber(hash, 240, 520, 13)} L1540 ${sceneNumber(hash, 300, 620, 20)}"/>
+          </g>
+        </svg>
+      `.trim();
+    }
+
+    function getSceneImage(key) {
+      if (!sceneCache.has(key)) {
+        const svg = encodeURIComponent(buildSceneSvg(key));
+        sceneCache.set(key, `url("data:image/svg+xml,${svg}")`);
+      }
+      return sceneCache.get(key);
+    }
+
+    function getSoundSettings(theme) {
+      return SOUND_THEME_SETTINGS[theme] || SOUND_THEME_SETTINGS.gate;
+    }
+
+    function getSoundTrack(theme) {
+      return SOUND_TRACK_BY_THEME[theme] || SOUND_TRACK_BY_THEME.default;
+    }
+
+    function stripExtension(filename) {
+      return filename.replace(/\.[^.]+$/, "");
+    }
+
+    function localizedLabel(map, key) {
+      const value = map[key];
+      if (!value) return key;
+      return localized(value);
+    }
+
+    function updateAudioCaption() {
+      if (!els.audioCaption) return;
+      const copy = ui();
+      const trackKey = stripExtension(soundState.audioTrack || getSoundTrack(soundState.theme));
+      els.audioCaption.textContent = `${copy.soundtrack}: ${localizedLabel(SOUND_TRACK_LABELS, trackKey)}`;
+    }
+
+    function fadeAudioVolume(target, duration = 320, afterFade) {
+      const audio = soundState.audioElement;
+      if (!audio) return;
+
+      if (soundState.audioFadeTimer) {
+        clearInterval(soundState.audioFadeTimer);
+        soundState.audioFadeTimer = null;
+      }
+
+      const start = audio.volume;
+      const startedAt = performance.now();
+      soundState.audioFadeTimer = setInterval(() => {
+        const progress = Math.min(1, (performance.now() - startedAt) / duration);
+        audio.volume = start + (target - start) * progress;
+        if (progress >= 1) {
+          clearInterval(soundState.audioFadeTimer);
+          soundState.audioFadeTimer = null;
+          if (afterFade) afterFade();
+        }
+      }, 24);
+    }
+
+    function playAudioElement() {
+      if (!soundState.audioElement) return;
+      soundState.audioElement.muted = false;
+      fadeAudioVolume(0.85, 260);
+      const playRequest = soundState.audioElement.play();
+      if (playRequest && typeof playRequest.catch === "function") {
+        playRequest.catch((error) => {
+          state.soundEnabled = false;
+          updateSoundButton();
+          console.warn("Background sound playback was blocked.", error);
+        });
+      }
+    }
+
+    function setAudioTrack(theme) {
+      if (!soundState.audioElement) return;
+
+      const nextTrack = getSoundTrack(theme);
+      if (soundState.audioTrack === nextTrack && soundState.audioElement.getAttribute("src") === nextTrack) return false;
+
+      const switchTrack = () => {
+        soundState.switchingTrack = true;
+        soundState.audioTrack = nextTrack;
+        soundState.audioElement.setAttribute("src", nextTrack);
+        soundState.audioElement.load();
+        updateAudioCaption();
+
+        if (state.soundEnabled) {
+          playAudioElement();
+        }
+        window.setTimeout(() => {
+          soundState.switchingTrack = false;
+        }, 120);
+      };
+
+      if (state.soundEnabled && !soundState.audioElement.paused) {
+        fadeAudioVolume(0, 260, switchTrack);
+      } else {
+        switchTrack();
+      }
+      return true;
+    }
+
+    function glideAudioParam(param, value, duration = 1.2) {
+      const context = soundState.context;
+      if (!context || !param) return;
+      const now = context.currentTime;
+      param.cancelScheduledValues(now);
+      param.setValueAtTime(param.value, now);
+      param.linearRampToValueAtTime(value, now + duration);
+    }
+
+    function createNoiseSource(context) {
+      const bufferLength = context.sampleRate * 2;
+      const buffer = context.createBuffer(1, bufferLength, context.sampleRate);
+      const data = buffer.getChannelData(0);
+
+      for (let index = 0; index < bufferLength; index += 1) {
+        data[index] = (Math.random() * 2 - 1) * 0.22;
+      }
+
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+      return source;
+    }
+
+    function writeAscii(view, offset, text) {
+      for (let index = 0; index < text.length; index += 1) {
+        view.setUint8(offset + index, text.charCodeAt(index));
+      }
+    }
+
+    function createFallbackAudioDataUrl() {
+      const sampleRate = 22050;
+      const duration = 6;
+      const sampleCount = sampleRate * duration;
+      const bytes = new ArrayBuffer(44 + sampleCount * 2);
+      const view = new DataView(bytes);
+
+      writeAscii(view, 0, "RIFF");
+      view.setUint32(4, 36 + sampleCount * 2, true);
+      writeAscii(view, 8, "WAVE");
+      writeAscii(view, 12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeAscii(view, 36, "data");
+      view.setUint32(40, sampleCount * 2, true);
+
+      for (let index = 0; index < sampleCount; index += 1) {
+        const time = index / sampleRate;
+        const pulse = 0.72 + Math.sin(2 * Math.PI * 0.5 * time) * 0.16;
+        const wave =
+          Math.sin(2 * Math.PI * 55 * time) * 0.54 +
+          Math.sin(2 * Math.PI * 110 * time) * 0.24 +
+          Math.sin(2 * Math.PI * 165 * time) * 0.12 +
+          Math.sin(2 * Math.PI * 220 * time) * 0.04;
+        const sample = Math.max(-1, Math.min(1, wave * pulse * 0.62));
+        view.setInt16(44 + index * 2, sample * 32767, true);
+      }
+
+      let binary = "";
+      const data = new Uint8Array(bytes);
+      for (let index = 0; index < data.length; index += 1) {
+        binary += String.fromCharCode(data[index]);
+      }
+      return `data:audio/wav;base64,${btoa(binary)}`;
+    }
+
+    function createFallbackAudioElement() {
+      if (soundState.audioElement) return true;
+
+      try {
+        const audio = els.backgroundAudio || document.createElement("audio");
+        audio.loop = true;
+        audio.preload = "auto";
+        audio.volume = 0;
+        if (!audio.getAttribute("src")) {
+          audio.src = getSoundTrack(soundState.theme);
+        }
+        if (!audio.isConnected) {
+          document.body.appendChild(audio);
+        }
+        soundState.audioElement = audio;
+        soundState.audioTrack = audio.getAttribute("src") || getSoundTrack(soundState.theme);
+        updateAudioCaption();
+        setSoundScene(soundState.theme);
+        return true;
+      } catch (error) {
+        console.warn("Background sound could not be created.", error);
+        soundState.supported = false;
+        updateSoundButton();
+        return false;
+      }
+    }
+
+    function createBackgroundSound() {
+      const hasAudioElement = createFallbackAudioElement();
+      if (soundState.context) return hasAudioElement || true;
+
+      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextConstructor) {
+        return hasAudioElement;
+      }
+
+      let context;
+      let masterGain;
+      let filter;
+      let drone;
+      let harmony;
+      let shimmer;
+      let droneGain;
+      let harmonyGain;
+      let shimmerGain;
+      let noiseGain;
+      let noise;
+
+      try {
+        context = new AudioContextConstructor();
+        masterGain = context.createGain();
+        filter = context.createBiquadFilter();
+        drone = context.createOscillator();
+        harmony = context.createOscillator();
+        shimmer = context.createOscillator();
+        droneGain = context.createGain();
+        harmonyGain = context.createGain();
+        shimmerGain = context.createGain();
+        noiseGain = context.createGain();
+        noise = createNoiseSource(context);
+      } catch (error) {
+        console.warn("Layered sound could not be created; using basic ambience.", error);
+        return hasAudioElement;
+      }
+
+      masterGain.gain.value = 0;
+      filter.type = "lowpass";
+      filter.frequency.value = 720;
+      filter.Q.value = 0.7;
+      drone.type = "sine";
+      harmony.type = "triangle";
+      shimmer.type = "sine";
+      droneGain.gain.value = 0.72;
+      harmonyGain.gain.value = 0.26;
+      shimmerGain.gain.value = 0.08;
+      noiseGain.gain.value = 0.16;
+
+      drone.connect(droneGain).connect(filter);
+      harmony.connect(harmonyGain).connect(filter);
+      shimmer.connect(shimmerGain).connect(filter);
+      noise.connect(noiseGain).connect(filter);
+      filter.connect(masterGain).connect(context.destination);
+
+      drone.start();
+      harmony.start();
+      shimmer.start();
+      noise.start();
+
+      soundState.context = context;
+      soundState.masterGain = masterGain;
+      soundState.drone = drone;
+      soundState.harmony = harmony;
+      soundState.shimmer = shimmer;
+      soundState.noiseGain = noiseGain;
+      soundState.filter = filter;
+      setSoundScene(soundState.theme);
+      return hasAudioElement || true;
+    }
+
+    function setSoundScene(theme) {
+      soundState.theme = theme || "gate";
+      const settings = getSoundSettings(soundState.theme);
+
+      if (soundState.audioElement) {
+        const trackChanged = setAudioTrack(soundState.theme);
+        soundState.audioElement.playbackRate = Math.max(0.86, Math.min(1.14, settings.base / 88));
+        if (!trackChanged) {
+          soundState.audioElement.volume = state.soundEnabled ? 0.85 : 0;
+        }
+      }
+
+      if (!soundState.context) return;
+
+      glideAudioParam(soundState.drone.frequency, settings.base, 1.4);
+      glideAudioParam(soundState.harmony.frequency, settings.base * settings.harmony, 1.4);
+      glideAudioParam(soundState.shimmer.frequency, settings.base * settings.shimmer, 1.4);
+      glideAudioParam(soundState.filter.frequency, settings.filter, 1.4);
+      glideAudioParam(soundState.noiseGain.gain, Math.min(0.28, settings.volume * 3.4), 1.2);
+      if (state.soundEnabled) {
+        glideAudioParam(soundState.masterGain.gain, Math.min(0.12, settings.volume * 1.8), 1.1);
+      }
+    }
+
+    function startBackgroundSound() {
+      if (!createBackgroundSound()) return;
+      state.soundEnabled = true;
+
+      if (soundState.audioElement) {
+        setAudioTrack(soundState.theme);
+        playAudioElement();
+      }
+
+      if (soundState.context && soundState.context.state === "suspended") {
+        soundState.context.resume().catch((error) => {
+          console.warn("Layered background sound was blocked.", error);
+        });
+      }
+
+      setSoundScene(soundState.theme);
+      updateSoundButton();
+    }
+
+    function stopBackgroundSound() {
+      state.soundEnabled = false;
+      if (soundState.masterGain) {
+        glideAudioParam(soundState.masterGain.gain, 0, 0.5);
+      }
+      if (soundState.audioElement) {
+        soundState.audioElement.volume = 0;
+        soundState.audioElement.pause();
+      }
+      updateSoundButton();
+    }
+
+    function toggleBackgroundSound() {
+      if (state.soundEnabled) {
+        stopBackgroundSound();
+        return;
+      }
+      startBackgroundSound();
+    }
+
+    function updateSoundButton() {
+      if (!els.soundButton) return;
+      const copy = ui();
+      els.soundButton.disabled = !soundState.supported;
+      els.soundButton.textContent = soundState.supported
+        ? (state.soundEnabled ? copy.soundOn : copy.soundOff)
+        : copy.soundUnavailable;
+      els.soundButton.setAttribute("aria-pressed", String(state.soundEnabled));
+    }
+
+    function applySceneBackground(sceneKey = "idle") {
+      const rawKey = String(sceneKey || "idle");
+      const theme = getSceneTheme(rawKey);
+      const key = `${theme}:${rawKey}`;
+      const hash = hashSceneKey(key);
+      const palette = SCENE_PALETTES[hash % SCENE_PALETTES.length];
+      document.body.dataset.scene = theme;
+      setSoundScene(theme);
+      document.documentElement.style.setProperty("--scene-image", getSceneImage(key));
+      document.documentElement.style.setProperty("--scene-position", `${sceneNumber(hash, 38, 64, 5)}% ${sceneNumber(hash, 42, 58, 12)}%`);
+      document.documentElement.style.setProperty("--scene-glow-one", rgbaFromHex(palette.glow, 0.34));
+      document.documentElement.style.setProperty("--scene-glow-two", rgbaFromHex(palette.accent, 0.25));
+    }
+
+    const state = {
+      current: null,
+      route: ROUTES.NONE,
+      history: [],
+      visited: new Set(),
+      endings: new Set(),
+      notes: [],
+      lang: "en",
+      soundEnabled: false,
+      completionRecorded: false
+    };
+
+    const els = {
+      heroEyebrow: document.getElementById("heroEyebrow"),
+      heroTitle: document.getElementById("heroTitle"),
+      heroDescription: document.getElementById("heroDescription"),
+      languageLabel: document.getElementById("languageLabel"),
+      startButton: document.getElementById("startButton"),
+      continueButton: document.getElementById("continueButton"),
+      soundButton: document.getElementById("soundButton"),
+      backgroundAudio: document.getElementById("backgroundAudio"),
+      audioCaption: document.getElementById("audioCaption"),
+      helpButton: document.getElementById("helpButton"),
+      storyCard: document.querySelector(".story-card"),
+      backButton: document.getElementById("backButton"),
+      restartButton: document.getElementById("restartButton"),
+      wipeButton: document.getElementById("wipeButton"),
+      sectionKicker: document.getElementById("sectionKicker"),
+      sectionTitle: document.getElementById("sectionTitle"),
+      currentRouteLabel: document.getElementById("currentRouteLabel"),
+      routeName: document.getElementById("routeName"),
+      storyBody: document.getElementById("storyBody"),
+      choiceLabel: document.getElementById("choiceLabel"),
+      choiceList: document.getElementById("choiceList"),
+      runStatusTitle: document.getElementById("runStatusTitle"),
+      statusTitle: document.getElementById("statusTitle"),
+      composureLabel: document.getElementById("composureLabel"),
+      composureValue: document.getElementById("composureValue"),
+      composureFill: document.getElementById("composureFill"),
+      evidenceLabel: document.getElementById("evidenceLabel"),
+      evidenceValue: document.getElementById("evidenceValue"),
+      evidenceFill: document.getElementById("evidenceFill"),
+      riskLabel: document.getElementById("riskLabel"),
+      riskValue: document.getElementById("riskValue"),
+      riskFill: document.getElementById("riskFill"),
+      sectionsSeenLabel: document.getElementById("sectionsSeenLabel"),
+      endingsFoundLabel: document.getElementById("endingsFoundLabel"),
+      visitedCount: document.getElementById("visitedCount"),
+      endingCount: document.getElementById("endingCount"),
+      middlePathsTitle: document.getElementById("middlePathsTitle"),
+      notebookTitle: document.getElementById("notebookTitle"),
+      journalList: document.getElementById("journalList"),
+      endingGalleryTitle: document.getElementById("endingGalleryTitle"),
+      endingGrid: document.getElementById("endingGrid"),
+      leaderboardTitle: document.getElementById("leaderboardTitle"),
+      leaderboardList: document.getElementById("leaderboardList"),
+      exportLeaderboardButton: document.getElementById("exportLeaderboardButton"),
+      importLeaderboardButton: document.getElementById("importLeaderboardButton"),
+      importLeaderboardInput: document.getElementById("importLeaderboardInput"),
+      helpModal: document.getElementById("helpModal"),
+      helpTitle: document.getElementById("helpTitle"),
+      helpParagraphOne: document.getElementById("helpParagraphOne"),
+      helpParagraphTwo: document.getElementById("helpParagraphTwo"),
+      helpParagraphThree: document.getElementById("helpParagraphThree"),
+      closeHelpButton: document.getElementById("closeHelpButton")
+    };
+
+    function ui() {
+      return UI[state.lang] || UI.en;
+    }
+
+    function localized(value) {
+      if (value === null || value === undefined) return "";
+      if (typeof value === "string") return value;
+      return value[state.lang] ?? value.en ?? "";
+    }
+
+    function localizedList(value) {
+      if (!value) return [];
+      if (Array.isArray(value)) return value;
+      return value[state.lang] ?? value.en ?? [];
+    }
+
+    function normalizeLeaderboardEntry(entry) {
+      if (!entry || typeof entry !== "object") return null;
+      const copy = ui();
+      const rawName = entry.name === undefined || entry.name === null
+        ? copy.leaderboardAnonymous
+        : String(entry.name);
+      const achievedAt = Number(entry.achievedAt);
+      if (!Number.isFinite(achievedAt) || achievedAt <= 0) return null;
+
+      const sectionsSeen = Number(entry.sectionsSeen);
+      const endingsFound = Number(entry.endingsFound);
+      return {
+        name: rawName.trim().slice(0, 32) || copy.leaderboardAnonymous,
+        achievedAt,
+        sectionsSeen: Math.max(0, Math.round(Number.isFinite(sectionsSeen) ? sectionsSeen : 0)),
+        endingsFound: Math.min(10, Math.max(0, Math.round(Number.isFinite(endingsFound) ? endingsFound : 10)))
+      };
+    }
+
+    function cleanLeaderboardEntries(entries) {
+      const seen = new Set();
+      return (Array.isArray(entries) ? entries : [])
+        .map(normalizeLeaderboardEntry)
+        .filter(Boolean)
+        .filter((entry) => {
+          const key = `${entry.name.toLowerCase()}|${entry.achievedAt}`;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        })
+        .sort((a, b) => a.achievedAt - b.achievedAt)
+        .slice(0, 20);
+    }
+
+    function mergeLeaderboardEntries(existing, incoming) {
+      return cleanLeaderboardEntries([
+        ...(Array.isArray(existing) ? existing : []),
+        ...(Array.isArray(incoming) ? incoming : [])
+      ]);
+    }
+
+    function loadLeaderboard() {
+      try {
+        const raw = localStorage.getItem(LEADERBOARD_KEY);
+        const entries = raw ? JSON.parse(raw) : [];
+        return cleanLeaderboardEntries(entries);
+      } catch (error) {
+        console.warn("Leaderboard could not be loaded.", error);
+        return [];
+      }
+    }
+
+    function saveLeaderboard(entries) {
+      localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(cleanLeaderboardEntries(entries)));
+    }
+
+    function exportLeaderboardJson() {
+      const payload = {
+        game: "The School That Never Failed",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        leaderboard: loadLeaderboard()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "westbridge-ending-ranking.json";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function importLeaderboardJson(file) {
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const incoming = Array.isArray(parsed) ? parsed : parsed.leaderboard;
+          if (!Array.isArray(incoming)) throw new Error("Missing leaderboard array.");
+
+          const merged = mergeLeaderboardEntries(loadLeaderboard(), incoming);
+          saveLeaderboard(merged);
+          renderLeaderboard();
+          window.alert(ui().leaderboardImported);
+        } catch (error) {
+          console.warn("Leaderboard import failed.", error);
+          window.alert(ui().leaderboardImportFailed);
+        } finally {
+          els.importLeaderboardInput.value = "";
+        }
+      };
+      reader.onerror = () => {
+        console.warn("Leaderboard import file could not be read.");
+        window.alert(ui().leaderboardImportFailed);
+        els.importLeaderboardInput.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    function formatLeaderboardTime(timestamp) {
+      if (!timestamp) return "";
+      return new Date(timestamp).toLocaleString(undefined, {
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function recordCompletionIfNeeded() {
+      if (state.completionRecorded || state.endings.size < 10) return;
+
+      const copy = ui();
+      const rawName = window.prompt(copy.leaderboardPrompt, "") || copy.leaderboardAnonymous;
+      const name = rawName.trim().slice(0, 32) || copy.leaderboardAnonymous;
+      const entries = loadLeaderboard();
+      entries.push({
+        name,
+        achievedAt: Date.now(),
+        sectionsSeen: state.visited.size,
+        endingsFound: state.endings.size
+      });
+      entries.sort((a, b) => a.achievedAt - b.achievedAt);
+      saveLeaderboard(entries);
+      state.completionRecorded = true;
+      saveGame();
+      renderLeaderboard();
+    }
+
+    function saveGame() {
+      const payload = {
+        current: state.current,
+        route: state.route,
+        history: state.history,
+        visited: [...state.visited],
+        endings: [...state.endings],
+        notes: state.notes,
+        lang: state.lang,
+        completionRecorded: state.completionRecorded
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      refreshContinueButton();
+    }
+
+    function normalizeRoute(routeValue) {
+      if (Object.values(ROUTES).includes(routeValue)) return routeValue;
+      return LEGACY_ROUTE_MAP[routeValue] ?? ROUTES.NONE;
+    }
+
+    function loadGame() {
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (!raw) return false;
+      try {
+        const saved = JSON.parse(raw);
+        state.current = saved.current ?? null;
+        state.route = normalizeRoute(saved.route ?? ROUTES.NONE);
+        state.history = Array.isArray(saved.history)
+          ? saved.history.map((entry) => ({
+              node: entry.node,
+              route: normalizeRoute(entry.route ?? ROUTES.NONE)
+            }))
+          : [];
+        state.visited = new Set(Array.isArray(saved.visited) ? saved.visited.map(String) : []);
+        state.endings = new Set(Array.isArray(saved.endings) ? saved.endings.map(String) : []);
+        state.notes = Array.isArray(saved.notes) ? saved.notes : [];
+        state.lang = saved.lang === "zh" ? "zh" : "en";
+        state.completionRecorded = Boolean(saved.completionRecorded);
+        return Boolean(state.current && nodes[state.current]);
+      } catch (error) {
+        console.warn("Saved game could not be loaded.", error);
+        return false;
+      }
+    }
+
+    function clearSave() {
+      const preservedLang = state.lang;
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
+      state.current = null;
+      state.route = ROUTES.NONE;
+      state.history = [];
+      state.visited = new Set();
+      state.endings = new Set();
+      state.notes = [];
+      state.lang = preservedLang;
+      state.completionRecorded = false;
+      renderStaticText();
+      renderIdle();
+      refreshSidebar();
+      refreshContinueButton();
+    }
+
+    function startNewRun() {
+      const preservedEndings = new Set(state.endings);
+      const preservedLang = state.lang;
+      const preservedCompletionRecorded = state.completionRecorded;
+      state.current = 1;
+      state.route = ROUTES.NONE;
+      state.history = [];
+      state.visited = new Set();
+      state.endings = preservedEndings;
+      state.notes = [];
+      state.lang = preservedLang;
+      state.completionRecorded = preservedCompletionRecorded;
+      renderStaticText();
+      renderCurrent();
+      saveGame();
+    }
+
+    function continueRun() {
+      if (loadGame()) {
+        renderStaticText();
+        renderCurrent();
+        refreshSidebar();
+      } else {
+        startNewRun();
+      }
+    }
+
+    function goTo(next, route) {
+      if (!nodes[next]) return;
+      if (state.current !== null) {
+        state.history.push({ node: state.current, route: state.route });
+      }
+      state.current = next;
+      if (route) state.route = route;
+      renderCurrent();
+      saveGame();
+    }
+
+    function goBack() {
+      const previous = state.history.pop();
+      if (!previous) return;
+      state.current = previous.node;
+      state.route = normalizeRoute(previous.route);
+      renderCurrent();
+      saveGame();
+    }
+
+    function switchLanguage(lang) {
+      state.lang = lang === "zh" ? "zh" : "en";
+      renderStaticText();
+      if (state.current && nodes[state.current]) {
+        renderCurrent();
+      } else {
+        renderIdle();
+        refreshSidebar();
+      }
+      saveGame();
+    }
+
+    function renderStaticText() {
+      const copy = ui();
+      document.documentElement.lang = state.lang === "zh" ? "zh-Hans" : "en";
+      document.title = copy.pageTitle;
+      els.heroEyebrow.textContent = copy.heroEyebrow;
+      els.heroTitle.textContent = copy.heroTitle;
+      els.heroDescription.textContent = copy.heroDescription;
+      els.languageLabel.textContent = copy.languageLabel;
+      els.startButton.textContent = copy.start;
+      els.continueButton.textContent = copy.continue;
+      updateSoundButton();
+      updateAudioCaption();
+      els.helpButton.textContent = copy.help;
+      els.backButton.textContent = copy.back;
+      els.restartButton.textContent = copy.restart;
+      els.wipeButton.textContent = copy.clear;
+      els.currentRouteLabel.textContent = copy.currentRoute;
+      els.choiceLabel.textContent = copy.yourChoices;
+      els.runStatusTitle.textContent = copy.runStatus;
+      els.statusTitle.textContent = copy.statusTitle;
+      els.composureLabel.textContent = copy.composure;
+      els.evidenceLabel.textContent = copy.evidence;
+      els.riskLabel.textContent = copy.risk;
+      els.sectionsSeenLabel.textContent = copy.sectionsSeen;
+      els.endingsFoundLabel.textContent = copy.endingsFound;
+      els.middlePathsTitle.textContent = copy.middlePaths;
+      els.notebookTitle.textContent = copy.notebook;
+      els.endingGalleryTitle.textContent = copy.endingGallery;
+      els.leaderboardTitle.textContent = copy.leaderboardTitle;
+      els.exportLeaderboardButton.textContent = copy.exportLeaderboard;
+      els.importLeaderboardButton.textContent = copy.importLeaderboard;
+      els.helpTitle.textContent = copy.helpTitle;
+      els.helpParagraphOne.textContent = copy.helpOne;
+      els.helpParagraphTwo.textContent = copy.helpTwo;
+      els.helpParagraphThree.innerHTML = `${copy.helpThreePrefix} <span class="kbd">Tab</span> ${copy.helpThreeMiddle} <span class="kbd">Enter</span> ${copy.helpThreeSuffix}`;
+      els.closeHelpButton.textContent = copy.close;
+      document.querySelectorAll("[data-lang]").forEach((button) => {
+        button.classList.toggle("active", button.dataset.lang === state.lang);
+      });
+      document.querySelectorAll("[data-route-card]").forEach((card) => {
+        const routeKey = card.getAttribute("data-route-card");
+        card.textContent = copy.routeCards[routeKey] ?? routeKey;
+      });
+    }
+
+    function pulseStoryCard() {
+      if (!els.storyCard) return;
+      els.storyCard.classList.remove("scene-shift");
+      void els.storyCard.offsetWidth;
+      els.storyCard.classList.add("scene-shift");
+    }
+
+    function describeChoiceImpact(choice, copy) {
+      if (choice.restart || choice.back || !choice.next) return "";
+      if (choice.route) {
+        return `${copy.routeCue}: ${copy.routes[choice.route] || choice.route}`;
+      }
+
+      const nextTheme = getSceneTheme(choice.next);
+      return `${copy.sceneCue}: ${localizedLabel(SCENE_LABELS, nextTheme)}`;
+    }
+
+    function renderIdle() {
+      const copy = ui();
+      applySceneBackground("idle");
+      pulseStoryCard();
+      els.sectionKicker.textContent = copy.awaitingStart;
+      els.sectionTitle.textContent = copy.chooseToBegin;
+      els.routeName.textContent = copy.routes[ROUTES.NONE];
+      els.storyBody.innerHTML = "";
+      const p = document.createElement("p");
+      p.textContent = copy.idleMessage;
+      els.storyBody.appendChild(p);
+      els.choiceList.innerHTML = "";
+      els.backButton.disabled = true;
+    }
+
+    function renderCurrent() {
+      const node = nodes[state.current];
+      const copy = ui();
+      if (!node) {
+        renderIdle();
+        return;
+      }
+      applySceneBackground(state.current);
+      pulseStoryCard();
+
+      state.visited.add(String(state.current));
+      if (node.note && !state.notes.includes(String(state.current))) {
+        state.notes.push(String(state.current));
+      }
+      if (node.ending) {
+        state.endings.add(String(state.current));
+        recordCompletionIfNeeded();
+      }
+
+      els.sectionKicker.textContent = localized(node.kicker);
+      els.sectionTitle.textContent = localized(node.title);
+      els.routeName.textContent = copy.routes[state.route] ?? copy.routes[ROUTES.NONE];
+      els.storyBody.innerHTML = "";
+
+      if (node.ending) {
+        const banner = document.createElement("div");
+        banner.className = "ending-banner";
+        const strong = document.createElement("strong");
+        strong.textContent = copy.endingDiscovered;
+        const p = document.createElement("p");
+        p.textContent = localized(endingMeta[state.current]) || localized(node.title);
+        banner.append(strong, p);
+        els.storyBody.appendChild(banner);
+      }
+
+      localizedList(node.text).forEach((paragraphText) => {
+        const p = document.createElement("p");
+        p.textContent = paragraphText;
+        els.storyBody.appendChild(p);
+      });
+
+      if (node.quote) {
+        const quote = document.createElement("blockquote");
+        quote.textContent = localized(node.quote);
+        els.storyBody.appendChild(quote);
+      }
+
+      els.choiceList.innerHTML = "";
+      const choices = node.ending
+        ? [
+            { label: copy.restartChoice, restart: true },
+            { label: copy.backChoice, back: true }
+          ]
+        : node.choices || [];
+
+      choices.forEach((choice) => {
+        const button = document.createElement("button");
+        button.className = "choice-button";
+        const textSpan = document.createElement("span");
+        textSpan.className = "choice-text";
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = localized(choice.label);
+        textSpan.appendChild(labelSpan);
+        const metaText = describeChoiceImpact(choice, copy);
+        if (metaText) {
+          const metaSpan = document.createElement("span");
+          metaSpan.className = "choice-meta";
+          metaSpan.textContent = metaText;
+          textSpan.appendChild(metaSpan);
+        }
+        const arrowSpan = document.createElement("span");
+        arrowSpan.textContent = "→";
+        button.append(textSpan, arrowSpan);
+        button.addEventListener("click", () => {
+          if (choice.restart) {
+            startNewRun();
+            return;
+          }
+          if (choice.back) {
+            goBack();
+            return;
+          }
+          goTo(choice.next, choice.route);
+        });
+        els.choiceList.appendChild(button);
+      });
+
+      els.backButton.disabled = state.history.length === 0;
+      refreshSidebar();
+    }
+
+    function clampMetric(value) {
+      return Math.max(0, Math.min(100, Math.round(value)));
+    }
+
+    function calculateMayaStatus() {
+      const themes = [...state.history.map((entry) => getSceneTheme(entry.node)), getSceneTheme(state.current || "idle")];
+      const pressureThemes = new Set(["cameras", "missing", "review", "locker", "hallway", "office", "shadow", "expelled", "collapse"]);
+      const evidenceThemes = new Set(["notebook", "pattern", "network", "folder", "archive", "file", "photo", "memory", "exposure", "handbook", "tablet"]);
+      const riskThemes = new Set(["question", "appeal", "microphone", "exposure", "hallway", "office", "expelled", "collapse"]);
+      const pressureHits = themes.filter((theme) => pressureThemes.has(theme)).length;
+      const evidenceHits = themes.filter((theme) => evidenceThemes.has(theme)).length;
+      const riskHits = themes.filter((theme) => riskThemes.has(theme)).length;
+      const routeRisk = state.route === ROUTES.RESIST ? 18 : state.route === ROUTES.INVESTIGATE ? 10 : state.route === ROUTES.SURVIVE ? 4 : 0;
+
+      const evidence = clampMetric(state.notes.length * 16 + evidenceHits * 8 + (state.route === ROUTES.INVESTIGATE ? 12 : 0));
+      const risk = clampMetric(state.history.length * 2 + pressureHits * 7 + riskHits * 8 + routeRisk + (state.current && nodes[state.current]?.ending ? 10 : 0));
+      const composure = clampMetric(100 - risk * 0.58 + (state.route === ROUTES.SURVIVE ? 8 : 0) - pressureHits * 2);
+
+      return { composure, evidence, risk };
+    }
+
+    function updateMayaStatus() {
+      const status = calculateMayaStatus();
+      els.composureValue.textContent = `${status.composure}%`;
+      els.evidenceValue.textContent = `${status.evidence}%`;
+      els.riskValue.textContent = `${status.risk}%`;
+      els.composureFill.style.width = `${status.composure}%`;
+      els.evidenceFill.style.width = `${status.evidence}%`;
+      els.riskFill.style.width = `${status.risk}%`;
+    }
+
+    function renderLeaderboard() {
+      const copy = ui();
+      const entries = loadLeaderboard();
+      els.leaderboardList.innerHTML = "";
+
+      if (entries.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "journal-empty";
+        empty.textContent = copy.leaderboardEmpty;
+        els.leaderboardList.appendChild(empty);
+        return;
+      }
+
+      entries.slice(0, 10).forEach((entry, index) => {
+        const item = document.createElement("div");
+        item.className = "leaderboard-item";
+        const name = document.createElement("strong");
+        name.textContent = `${index + 1}. ${entry.name}`;
+        const detail = document.createElement("span");
+        detail.textContent = `${copy.leaderboardCompleted}: ${formatLeaderboardTime(entry.achievedAt)} · ${entry.sectionsSeen} ${copy.leaderboardSections}`;
+        item.append(name, detail);
+        els.leaderboardList.appendChild(item);
+      });
+    }
+
+    function refreshSidebar() {
+      const copy = ui();
+      els.visitedCount.textContent = String(state.visited.size);
+      els.endingCount.textContent = `${state.endings.size} / 10`;
+      updateMayaStatus();
+      renderLeaderboard();
+
+      document.querySelectorAll("[data-route-card]").forEach((card) => {
+        const route = card.getAttribute("data-route-card");
+        card.classList.toggle("active", route === state.route);
+      });
+
+      els.endingGrid.innerHTML = "";
+      Object.entries(endingMeta).forEach(([key, label]) => {
+        const chip = document.createElement("div");
+        chip.className = "ending-chip";
+        const fullLabel = localized(label);
+        const shortLabel = fullLabel.split(" — ")[0];
+        if (state.endings.has(key)) chip.classList.add("unlocked");
+        chip.textContent = state.endings.has(key) ? fullLabel : `${shortLabel} — ${copy.locked}`;
+        els.endingGrid.appendChild(chip);
+      });
+
+      els.journalList.innerHTML = "";
+      if (state.notes.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "journal-empty";
+        empty.textContent = copy.journalEmpty;
+        els.journalList.appendChild(empty);
+      } else {
+        state.notes.slice(-8).reverse().forEach((noteKey) => {
+          const item = document.createElement("div");
+          item.className = "journal-item";
+          const node = nodes[noteKey];
+          item.textContent = node?.note ? localized(node.note) : String(noteKey);
+          els.journalList.appendChild(item);
+        });
+      }
+    }
+
+    function refreshContinueButton() {
+      els.continueButton.disabled = !localStorage.getItem(STORAGE_KEY) && !localStorage.getItem(LEGACY_STORAGE_KEY);
+    }
+
+    els.startButton.addEventListener("click", () => {
+      startBackgroundSound();
+      startNewRun();
+    });
+    els.continueButton.addEventListener("click", () => {
+      startBackgroundSound();
+      continueRun();
+    });
+    els.soundButton.addEventListener("click", toggleBackgroundSound);
+    els.backgroundAudio.addEventListener("play", () => {
+      state.soundEnabled = true;
+      createBackgroundSound();
+      setSoundScene(soundState.theme);
+      updateSoundButton();
+    });
+    els.backgroundAudio.addEventListener("pause", () => {
+      if (els.backgroundAudio.ended || soundState.switchingTrack) return;
+      state.soundEnabled = false;
+      updateSoundButton();
+    });
+    els.backButton.addEventListener("click", goBack);
+    els.restartButton.addEventListener("click", () => {
+      if (state.soundEnabled) startBackgroundSound();
+      startNewRun();
+    });
+    els.wipeButton.addEventListener("click", clearSave);
+    els.exportLeaderboardButton.addEventListener("click", exportLeaderboardJson);
+    els.importLeaderboardButton.addEventListener("click", () => {
+      els.importLeaderboardInput.click();
+    });
+    els.importLeaderboardInput.addEventListener("change", () => {
+      importLeaderboardJson(els.importLeaderboardInput.files?.[0]);
+    });
+
+    els.helpButton.addEventListener("click", () => {
+      els.helpModal.classList.add("open");
+    });
+
+    els.closeHelpButton.addEventListener("click", () => {
+      els.helpModal.classList.remove("open");
+    });
+
+    els.helpModal.addEventListener("click", (event) => {
+      if (event.target === els.helpModal) {
+        els.helpModal.classList.remove("open");
+      }
+    });
+
+    document.querySelectorAll("[data-lang]").forEach((button) => {
+      button.addEventListener("click", () => switchLanguage(button.dataset.lang));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        els.helpModal.classList.remove("open");
+      }
+    });
+
+    if (loadGame()) {
+      renderStaticText();
+      renderCurrent();
+      refreshSidebar();
+    } else {
+      renderStaticText();
+      renderIdle();
+      refreshSidebar();
+    }
+    refreshContinueButton();
+  </script>
+</body>
+</html>
